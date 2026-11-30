@@ -1,5 +1,5 @@
 # Generated configs for clash-meta with WireGuard proxies that have amnezia v2 parameters.
-# Time is: 2026-11-29T13:58:35.117516
+# Time is: 2026-11-30T16:37:20.912409
 
 mixed-port: 7890
 ipv6: true
@@ -57,14 +57,14 @@ tun:
 warp-dialer-common: &warp-dialer-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:84df:3b78:80dc:cacd:5e90/128
+  ipv6: 2606:4700:110:806d:4a2d:6947:f776:fe34/128
   ip-version: ipv4
-  private-key: QEfYzdC+XFYPUY6JQc4kEfNcR0Jha3BNeJVpMO6/kmc=
+  private-key: +FPFHe5/WShRB44BCKazZjMALF8ufuTSuLHyeXtgA0Y=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: Z4xt
+  reserved: x+bW
   udp: true
   mtu: 1280
   amnezia-wg-option:
@@ -75,14 +75,14 @@ warp-dialer-common: &warp-dialer-common
 warp-entry-common: &warp-entry-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:89f7:ea1:411f:e2ba:528b/128
+  ipv6: 2606:4700:110:827c:88d3:ae7f:9d31:e2fb/128
   ip-version: ipv4
-  private-key: aKEJjHc5f5YViDRsJtJw/9XGXkJkPa7M3CYDH0ixsHY=
+  private-key: CIyoFYca2z2YfFQeozCKuya0L0oykAh8LSd8f1udXXY=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: dfnZ
+  reserved: Yx8J
   udp: true
   mtu: 1280
 
@@ -102,8 +102,8 @@ masque-common: &masque-common
 proxies:
   - name: IR-DIALER-01
     <<: *warp-dialer-common
-    server: 188.114.96.120
-    port: 7156
+    server: 188.114.96.206
+    port: 1014
 
   - name: EU-ENTRY-01
     <<: *warp-entry-common
@@ -113,8 +113,8 @@ proxies:
 
   - name: IR-DIALER-02
     <<: *warp-dialer-common
-    server: 8.34.70.106
-    port: 4198
+    server: 8.34.70.156
+    port: 5279
 
   - name: EU-ENTRY-02
     <<: *warp-entry-common
@@ -124,8 +124,8 @@ proxies:
 
   - name: IR-DIALER-03
     <<: *warp-dialer-common
-    server: 162.159.195.253
-    port: 4233
+    server: 188.114.96.115
+    port: 880
 
   - name: EU-ENTRY-03
     <<: *warp-entry-common
@@ -135,8 +135,8 @@ proxies:
 
   - name: IR-DIALER-04
     <<: *warp-dialer-common
-    server: 162.159.195.13
-    port: 890
+    server: 188.114.96.116
+    port: 1387
 
   - name: EU-ENTRY-04
     <<: *warp-entry-common
@@ -146,8 +146,8 @@ proxies:
 
   - name: IR-DIALER-05
     <<: *warp-dialer-common
-    server: 188.114.97.179
-    port: 946
+    server: 188.114.96.46
+    port: 4177
 
   - name: EU-ENTRY-05
     <<: *warp-entry-common
