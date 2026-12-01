@@ -1,954 +1,219 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="ltr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>MASQUE Generator</title>
-    <style>
-      :root {
-        --bg: #18181d;
-        --card: #23242c;
-        --line: #34353f;
-        --tx: #f1f1f4;
-        --mut: #9a9ba8;
-        --ac: #c43035;
-        --btn: #2b2c36;
-        --ok: #4cc38a;
-        box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      @media (prefers-color-scheme: light) {
-        :root:not([data-theme="dark"]) {
-          --bg: #f4f4f7;
-          --card: #fff;
-          --line: #dcdce4;
-          --tx: #1b1b22;
-          --mut: #6b6c7a;
-          --btn: #ececf2;
-        }
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--tx);
-        font:
-          15px/1.5 system-ui,
-          Tahoma,
-          sans-serif;
-        padding: 16px;
-      }
-      main {
-        max-width: 640px;
-        margin: auto;
-      }
-      header {
-        text-align: center;
-        margin: 6px 0 18px;
-      }
-      h1 {
-        font-size: 24px;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        margin: 0;
-      }
-      h2 {
-        font-size: 14px;
-        color: var(--mut);
-        font-weight: 500;
-        margin: 20px 4px 8px;
-      }
-      .row4 {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 8px;
-      }
-      button {
-        font: inherit;
-        color: var(--tx);
-        background: var(--btn);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 12px 6px;
-        cursor: pointer;
-      }
-      button.danger {
-        color: #ef6b6b;
-      }
-      button.primary {
-        background: var(--ac);
-        border-color: var(--ac);
-        color: #fff;
-        font-weight: 600;
-      }
-      .card {
-        background: var(--card);
-        border-radius: 18px;
-        padding: 4px 16px;
-      }
-      .f {
-        display: grid;
-        grid-template-columns: 110px 1fr;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 0;
-      }
-      .f ~ .f,
-      #nx > .f {
-        border-top: 1px solid var(--line);
-      }
-      [hidden] {
-        display: none !important;
-      }
-      label {
-        font-size: 14px;
-      }
-      input,
-      select,
-      textarea {
-        width: 100%;
-        background: transparent;
-        color: var(--tx);
-        border: 0;
-        font: inherit;
-        direction: ltr;
-        text-align: left;
-        outline: 0;
-        padding: 2px 0;
-      }
-      select {
-        background: var(--card);
-        text-align-last: left;
-      }
-      textarea {
-        resize: vertical;
-        min-height: 84px;
-        font-family: ui-monospace, Menlo, monospace;
-        font-size: 12px;
-      }
-      .hint {
-        color: var(--mut);
-        font-size: 13px;
-        margin: 10px 4px;
-        direction: rtl;
-        text-align: right;
-      }
-      .out {
-        direction: ltr;
-        text-align: left;
-        font:
-          12px/1.5 ui-monospace,
-          Menlo,
-          monospace;
-        word-break: break-all;
-        background: var(--card);
-        border-radius: 14px;
-        padding: 12px;
-        margin: 0;
-        white-space: pre-wrap;
-        max-height: 240px;
-        overflow: auto;
-      }
-      .actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin: 18px 0;
-      }
-      .item {
-        background: var(--card);
-        border-radius: 14px;
-        padding: 10px 12px;
-        margin-bottom: 8px;
-        display: flex;
-        gap: 8px;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .item span {
-        direction: ltr;
-        font-size: 13px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .item button {
-        padding: 6px 10px;
-        border-radius: 10px;
-        font-size: 13px;
-      }
-      #msg {
-        position: fixed;
-        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-        left: 50%;
-        transform: translateX(-50%);
-        background: var(--ok);
-        color: #06210f;
-        padding: 8px 16px;
-        border-radius: 20px;
-        opacity: 0;
-        transition: 0.2s;
-        pointer-events: none;
-      }
-      #msg.show {
-        opacity: 1;
-      }
-      .hd {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .ic {
-        padding: 6px 9px;
-        border-radius: 10px;
-        line-height: 0;
-      }
-      .hd .hint {
-        margin: 10px 4px;
-      }
-      #sres {
-        margin-top: 8px;
-      }
-      .top {
-        display: grid;
-        grid-template-columns: 1fr 30px 1fr 46px;
-        gap: 6px;
-      }
-      .top > button.q {
-        min-height: 0;
-        width: 30px;
-        height: 30px;
-        padding: 0;
-        border-radius: 50%;
-        align-self: center;
-        font-weight: 700;
-      }
-      #help ul {
-        margin: 0;
-        padding: 12px 16px;
-        line-height: 1.9;
-        font-size: 14px;
-        direction: rtl;
-        text-align: right;
-        list-style-position: inside;
-      }
-      .top > button {
-        min-height: 64px;
-      }
-      .mini {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-      .mini button {
-        flex: 1;
-        padding: 0;
-        line-height: 0;
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-      }
-      @property --a {
-        syntax: "<angle>";
-        initial-value: 0deg;
-        inherits: false;
-      }
-      button.loading {
-        position: relative;
-        pointer-events: none;
-      }
-      button.loading::after {
-        content: "";
-        position: absolute;
-        inset: -3px;
-        border-radius: 17px;
-        padding: 3px;
-        background: conic-gradient(from var(--a), transparent 0 55%, var(--ac));
-        -webkit-mask:
-          linear-gradient(#000 0 0) content-box,
-          linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        animation: sp 1s linear infinite;
-      }
-      @keyframes sp {
-        to {
-          --a: 360deg;
-        }
-      }
-      #msg {
-        direction: rtl;
-        text-align: right;
-      }
-      .out.fa {
-        text-align: right;
-        direction: rtl;
-      }
-      .item span {
-        text-align: left;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <header><h1>MASQUE Generator</h1></header>
-      <div class="top">
-        <button id="bIp"><span>New IP</span></button
-        ><button class="q" id="bHelp" title="Help" aria-label="Help">?</button
-        ><button id="bKey"><span>New key</span></button>
-        <div class="mini">
-          <button id="bPaste" title="Paste" aria-label="Paste">
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect x="8" y="2" width="8" height="4" rx="1" />
-              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-            </svg></button
-          ><button id="bClear" class="danger" title="Clear" aria-label="Clear">
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6" />
-            </svg>
-          </button>
-        </div>
-      </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MASQUE Generator</title>
+<style>
+:root{--bg:#18181d;--card:#23242c;--line:#34353f;--tx:#f1f1f4;--mut:#9a9ba8;--ac:#c43035;--btn:#2b2c36;--ok:#4cc38a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f4f7;--card:#fff;--line:#dcdce4;--tx:#1b1b22;--mut:#6b6c7a;--btn:#ececf2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Tahoma,sans-serif;padding:16px}
+main{max-width:640px;margin:auto}
+header{text-align:center;margin:6px 0 18px}
+h1{font-size:24px;font-weight:700;letter-spacing:.5px;margin:0}
+h2{font-size:14px;color:var(--mut);font-weight:500;margin:20px 4px 8px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button{font:inherit;color:var(--tx);background:var(--btn);border:1px solid var(--line);border-radius:14px;padding:12px 6px;cursor:pointer}
+button.danger{color:#ef6b6b}
+button.primary{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.card{background:var(--card);border-radius:18px;padding:4px 16px}
+.f{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;padding:12px 0}
+.f~.f,#nx>.f{border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+label{font-size:14px}
+input,select,textarea{width:100%;background:transparent;color:var(--tx);border:0;font:inherit;direction:ltr;text-align:left;outline:0;padding:2px 0}
+select{background:var(--card);text-align-last:left}
+textarea{resize:vertical;min-height:84px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.hint{color:var(--mut);font-size:13px;margin:10px 4px;direction:rtl;text-align:right}
+.out{direction:ltr;text-align:left;font:12px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;background:var(--card);border-radius:14px;padding:12px;margin:0;white-space:pre-wrap;max-height:240px;overflow:auto}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.item{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.item span{direction:ltr;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item button{padding:6px 10px;border-radius:10px;font-size:13px}
+#msg{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ok);color:#06210f;padding:8px 16px;border-radius:20px;opacity:0;transition:.2s;pointer-events:none}
+#msg.show{opacity:1}
+.hd{display:flex;align-items:center;justify-content:space-between}.ic{padding:6px 9px;border-radius:10px;line-height:0}.hd .hint{margin:10px 4px}
+#sres{margin-top:8px}
+.top{display:grid;grid-template-columns:1fr 30px 1fr 46px;gap:6px}
+.top>button.q{min-height:0;width:30px;height:30px;padding:0;border-radius:50%;align-self:center;font-weight:700}
+#help ul{margin:0;padding:12px 16px;line-height:1.9;font-size:14px;direction:rtl;text-align:right;list-style-position:inside}.top>button{min-height:64px}
+.mini{display:flex;flex-direction:column;gap:6px}.mini button{flex:1;padding:0;line-height:0;border-radius:12px;display:grid;place-items:center}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+button.loading{position:relative;pointer-events:none}
+button.loading::after{content:"";position:absolute;inset:-3px;border-radius:17px;padding:3px;background:conic-gradient(from var(--a),transparent 0 55%,var(--ac));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:sp 1s linear infinite}
+@keyframes sp{to{--a:360deg}}
+#msg{direction:rtl;text-align:right}.out.fa{text-align:right;direction:rtl}.item span{text-align:left}
+</style>
+</head>
+<body>
+<main>
+<header><h1>MASQUE Generator</h1></header>
+<div class="top">
+<button id="bIp"><span>New IP</span></button><button class="q" id="bHelp" title="Help" aria-label="Help">?</button><button id="bKey"><span>New key</span></button>
+<div class="mini"><button id="bPaste" title="Paste" aria-label="Paste"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button><button id="bClear" class="danger" title="Clear" aria-label="Clear"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg></button></div>
+</div>
 
-      <div class="card" id="help" style="margin-top: 10px" hidden>
-        <ul>
-          <li>
-            <b>New IP</b>: همه‌ی 162.159.198.0 تا 255 را اسکن می‌کند و IP با کمترین پینگ را در فیلد
-            IP می‌گذارد. اگر هیچ IPای جواب نداد، 162.159.198.2 گذاشته می‌شود.
-          </li>
-          <li>
-            <b>New key</b>: کلید P-256 می‌سازد، آن را در Cloudflare ثبت می‌کند و Local address را
-            خودکار پر می‌کند.
-          </li>
-          <li>
-            آیکون کلیپ‌بورد: لینک masque:// را از کلیپ‌بورد می‌خواند و فرم را پر می‌کند. آیکون سطل:
-            فرم را خالی می‌کند.
-          </li>
-          <li>آیکون کپی کنار «masque:// link» و «JSON»: خروجی را کپی می‌کند.</li>
-          <li>
-            Noise: با none خاموش است؛ با انتخاب یک مقدار، فیلدهای count، delay و payload باز
-            می‌شوند.
-          </li>
-          <li>اسکن IP و ثبت کلید فقط وقتی کار می‌کنند که صفحه از آدرس Worker شما باز شده باشد.</li>
-        </ul>
-      </div>
-      <h2>Endpoint and keys</h2>
-      <div class="card">
-        <div class="f"><label>IP</label><input id="ip" placeholder="162.159.198.2" /></div>
-        <div class="f">
-          <label>Port</label><input id="port" inputmode="numeric" placeholder="443" />
-        </div>
-      </div>
+<div class="card" id="help" style="margin-top:10px" hidden><ul>
+<li><b>New IP</b>: همه‌ی 162.159.198.0 تا 255 را اسکن می‌کند و IP با کمترین پینگ را در فیلد IP می‌گذارد. اگر هیچ IPای جواب نداد، 162.159.198.2 گذاشته می‌شود.</li>
+<li><b>New key</b>: کلید P-256 می‌سازد، آن را در Cloudflare ثبت می‌کند و Local address را خودکار پر می‌کند.</li>
+<li>آیکون کلیپ‌بورد: لینک masque:// را از کلیپ‌بورد می‌خواند و فرم را پر می‌کند. آیکون سطل: فرم را خالی می‌کند.</li>
+<li>آیکون کپی کنار «masque:// link» و «JSON»: خروجی را کپی می‌کند.</li>
+<li>Noise: با none خاموش است؛ با انتخاب یک مقدار، فیلدهای count، delay و payload باز می‌شوند.</li>
+<li>اسکن IP و ثبت کلید فقط وقتی کار می‌کنند که صفحه از آدرس Worker شما باز شده باشد.</li>
+</ul></div>
+<h2>Endpoint and keys</h2>
+<div class="card">
+<div class="f"><label>IP</label><input id="ip" placeholder="162.159.198.2"></div>
+<div class="f"><label>Port</label><input id="port" inputmode="numeric" placeholder="443"></div>
+</div>
 
-      <h2>Tunnel settings</h2>
-      <div class="card">
-        <div class="f">
-          <label>Private key</label
-          ><textarea id="key" placeholder="-----BEGIN PRIVATE KEY-----"></textarea>
-        </div>
-        <div class="f">
-          <label>Transport</label
-          ><select id="transport">
-            <option>h2</option>
-            <option>h3</option>
-          </select>
-        </div>
-        <div class="f">
-          <label>Local address</label
-          ><input id="addr" placeholder="172.16.0.2/32, 2606:4700:110:…/128" />
-        </div>
-        <div class="f"><label>MTU</label><input id="mtu" placeholder="1280" /></div>
-        <div class="f"><label>Remote DNS</label><input id="dns" placeholder="1.1.1.1" /></div>
-        <div class="f">
-          <label>SNI</label><input id="sni" placeholder="consumer-masque.cloudflareclient.com" />
-        </div>
-        <div class="f">
-          <label>AllowInsecure</label
-          ><select id="insecure">
-            <option value="true">true</option>
-            <option value="false">false</option>
-          </select>
-        </div>
-        <div class="f"><label>Keep alive</label><input id="keep" placeholder="5" /></div>
-        <div class="f"><label>Remark</label><input id="remark" placeholder="Alias (name)" /></div>
-      </div>
+<h2>Tunnel settings</h2>
+<div class="card">
+<div class="f"><label>Private key</label><textarea id="key" placeholder="-----BEGIN PRIVATE KEY-----"></textarea></div>
+<div class="f"><label>Transport</label><select id="transport"><option>h2</option><option>h3</option></select></div>
+<div class="f"><label>Local address</label><input id="addr" placeholder="172.16.0.2/32, 2606:4700:110:…/128"></div>
+<div class="f"><label>MTU</label><input id="mtu" placeholder="1280"></div>
+<div class="f"><label>Remote DNS</label><input id="dns" placeholder="1.1.1.1"></div>
+<div class="f"><label>SNI</label><input id="sni" placeholder="consumer-masque.cloudflareclient.com"></div>
+<div class="f"><label>AllowInsecure</label><select id="insecure"><option value="true">true</option><option value="false">false</option></select></div>
+<div class="f"><label>Keep alive</label><input id="keep" placeholder="5"></div>
+<div class="f"><label>Remark</label><input id="remark" placeholder="Alias (name)"></div>
+</div>
 
-      <h2>Noise</h2>
-      <div class="card">
-        <div class="f">
-          <label>wnoise</label
-          ><select id="wnoise">
-            <option value="">none</option>
-            <option>quic</option>
-            <option>quicv1</option>
-            <option>quicinit</option>
-            <option>random</option>
-            <option value="hex">HEX…</option>
-          </select>
-        </div>
-        <div id="nx" hidden>
-          <div class="f" id="hexRow" hidden>
-            <label>HEX</label><input id="whex" placeholder="any HEX, e.g. c0ffee" />
-          </div>
-          <div class="f">
-            <label>wnoisecount</label><input id="wcount" placeholder="15 (1-5,10-15… max 50)" />
-          </div>
-          <div class="f">
-            <label>wnoisedelay</label><input id="wdelay" placeholder="1-2 (max 100)" />
-          </div>
-          <div class="f">
-            <label>wpayloadsize</label><input id="wsize" placeholder="5-10 (max 100)" />
-          </div>
-        </div>
-      </div>
+<h2>Noise</h2>
+<div class="card">
+<div class="f"><label>wnoise</label><select id="wnoise"><option value="">none</option><option>quic</option><option>quicv1</option><option>quicinit</option><option>random</option><option value="hex">HEX…</option></select></div>
+<div id="nx" hidden>
+<div class="f" id="hexRow" hidden><label>HEX</label><input id="whex" placeholder="any HEX, e.g. c0ffee"></div>
+<div class="f"><label>wnoisecount</label><input id="wcount" placeholder="15 (1-5,10-15… max 50)"></div>
+<div class="f"><label>wnoisedelay</label><input id="wdelay" placeholder="1-2 (max 100)"></div>
+<div class="f"><label>wpayloadsize</label><input id="wsize" placeholder="5-10 (max 100)"></div>
+</div>
+</div>
 
-      <div class="hd">
-        <h2>masque:// link</h2>
-        <button class="ic" data-c="link" title="Copy">
-          <svg
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <rect x="9" y="9" width="11" height="11" rx="2" />
-            <path d="M5 15V6a2 2 0 0 1 2-2h9" />
-          </svg>
-        </button>
-      </div>
-      <pre class="out" id="link"></pre>
-      <div class="hd">
-        <h2>JSON</h2>
-        <button class="ic" data-c="json" title="Copy">
-          <svg
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <rect x="9" y="9" width="11" height="11" rx="2" />
-            <path d="M5 15V6a2 2 0 0 1 2-2h9" />
-          </svg>
-        </button>
-      </div>
-      <pre class="out" id="json"></pre>
+<div class="hd"><h2>masque:// link</h2><button class="ic" data-c="link" title="Copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+<pre class="out" id="link"></pre>
+<div class="hd"><h2>JSON</h2><button class="ic" data-c="json" title="Copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+<pre class="out" id="json"></pre>
 
-      <div class="actions">
-        <button class="primary" id="bAdd">Add to config</button>
-        <button id="bExp">Export to clipboard</button>
-      </div>
-      <h2>Saved configs</h2>
-      <div id="list"></div>
-    </main>
-    <div id="msg"></div>
-    <script>
-      const $ = (id) => document.getElementById(id);
-      const F = [
-        "ip",
-        "port",
-        "key",
-        "transport",
-        "addr",
-        "mtu",
-        "dns",
-        "sni",
-        "insecure",
-        "keep",
-        "remark",
-        "wnoise",
-        "wcount",
-        "wdelay",
-        "wsize",
-      ];
-      const D = {
-        port: "443",
-        transport: "h2",
-        addr: "172.16.0.2/32",
-        mtu: "1280",
-        dns: "1.1.1.1",
-        sni: "consumer-masque.cloudflareclient.com",
-        insecure: "true",
-        keep: "5",
-        wcount: "15",
-        wdelay: "1-2",
-        wsize: "5-10",
-      };
-      let saved = [];
-      try {
-        saved = JSON.parse(localStorage.getItem("masque-saved") || "[]");
-      } catch (e) {}
-      function toast(t) {
-        const m = $("msg");
-        m.textContent = t;
-        m.classList.add("show");
-        setTimeout(() => m.classList.remove("show"), 1400);
-      }
-      function v(id) {
-        return $(id).value.trim() || D[id] || "";
-      }
-      function rawKey(k) {
-        return k.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
-      }
-      function get() {
-        const o = {};
-        F.forEach((i) => (o[i] = v(i)));
-        o.key = rawKey($("key").value);
-        if (o.wnoise === "hex") o.wnoise = $("whex").value.trim().replace(/^0x/i, "");
-        return o;
-      }
-      function build(o) {
-        const q = [
-          ["transport", o.transport],
-          [
-            "address",
-            o.addr
-              .split(/[,\s]+/)
-              .filter(Boolean)
-              .join(","),
-          ],
-          ["mtu", o.mtu],
-          ["remoteDNS", o.dns],
-          ["sni", o.sni],
-          ["insecure", o.insecure === "true" ? 1 : 0],
-          ["keepalive", o.keep],
-        ];
-        if (o.wnoise) {
-          q.push(["wnoise", o.wnoise]);
-          if (o.wcount) q.push(["wnoisecount", o.wcount]);
-          if (o.wdelay) q.push(["wnoisedelay", o.wdelay]);
-          if (o.wsize) q.push(["wpayloadsize", o.wsize]);
-        }
-        const host = o.ip.includes(":") ? "[" + o.ip + "]" : o.ip;
-        return (
-          "masque://" +
-          encodeURIComponent(o.key) +
-          "@" +
-          host +
-          ":" +
-          o.port +
-          "?" +
-          q.map(([k, x]) => k + "=" + encodeURIComponent(x)).join("&") +
-          (o.remark ? "#" + encodeURIComponent(o.remark) : "")
-        );
-      }
-      function pem(k) {
-        const L = /^MHcCAQEE/.test(k) ? "EC PRIVATE KEY" : "PRIVATE KEY";
-        return (
-          "-----BEGIN " +
-          L +
-          "-----\n" +
-          (k.match(/.{1,64}/g) || []).join("\n") +
-          "\n-----END " +
-          L +
-          "-----\n"
-        );
-      }
-      function toJson(o) {
-        const ep = (o.ip.includes(":") ? "[" + o.ip + "]" : o.ip) + ":" + o.port;
-        const st = {
-          address: o.addr.split(/[,\s]+/).filter(Boolean),
-          endpoint: ep,
-          keepAlivePeriod: +o.keep,
-          mtu: +o.mtu,
-          privateKey: pem(o.key),
-          remoteDNS: [o.dns],
-          transport: o.transport,
-        };
-        if (o.wnoise) {
-          st.wnoise = o.wnoise;
-          st.wnoisecount = o.wcount;
-          st.wnoisedelay = o.wdelay;
-          st.wpayloadsize = o.wsize;
-        }
-        const j = {
-          dns: {
-            hosts: {
-              "geosite:category-porn": "127.0.0.1",
-              "domain:googleapis.cn": "googleapis.com",
-            },
-            servers: ["8.8.8.8"],
-          },
-          inbounds: [
-            {
-              listen: "127.0.0.1",
-              port: 10808,
-              protocol: "socks",
-              settings: { auth: "noauth", udp: true, userLevel: 8 },
-              sniffing: { destOverride: ["http", "tls"], enabled: true },
-              tag: "socks",
-            },
-            {
-              listen: "127.0.0.1",
-              port: 10809,
-              protocol: "http",
-              settings: { userLevel: 8 },
-              tag: "http",
-            },
-          ],
-          log: { access: "none", loglevel: "warning" },
-          outbounds: [
-            {
-              protocol: "masque",
-              settings: st,
-              streamSettings: {
-                network: "tcp",
-                security: "tls",
-                tlsSettings: {
-                  allowInsecure: o.insecure === "true",
-                  alpn: [o.transport],
-                  serverName: o.sni,
-                  show: false,
-                },
-              },
-              tag: "proxy",
-            },
-            { protocol: "freedom", settings: {}, tag: "direct" },
-            { protocol: "blackhole", settings: { response: { type: "http" } }, tag: "block" },
-          ],
-          remarks: o.remark || "MASQUE",
-          routing: {
-            domainStrategy: "AsIs",
-            rules: [
-              { ip: ["8.8.8.8"], outboundTag: "proxy", port: "53", type: "field" },
-              {
-                domain: ["domain:ir", "geosite:category-ir", "geosite:private"],
-                outboundTag: "direct",
-                type: "field",
-              },
-              { ip: ["geoip:ir", "geoip:private"], outboundTag: "direct", type: "field" },
-              { domain: ["geosite:category-porn"], outboundTag: "block", type: "field" },
-              {
-                ip: ["10.10.34.34", "10.10.34.35", "10.10.34.36"],
-                outboundTag: "block",
-                type: "field",
-              },
-            ],
-          },
-        };
-        return JSON.stringify(j, null, 2);
-      }
-      function refresh() {
-        const o = get();
-        $("link").textContent = o.ip && o.key ? build(o) : "— IP و Private key را وارد کنید —";
-        $("json").textContent = o.ip && o.key ? toJson(o) : "—";
-        ["link", "json"].forEach((i) => $(i).classList.toggle("fa", !(o.ip && o.key)));
-      }
-      function fill(o) {
-        $("ip").value = o.ip || "";
-        $("port").value = o.port || "";
-        $("key").value = o.key ? pem(o.key).trim() : "";
-        $("transport").value = o.transport || "h2";
-        $("addr").value = o.addr || "";
-        $("mtu").value = o.mtu || "";
-        $("dns").value = o.dns || "";
-        $("sni").value = o.sni || "";
-        $("insecure").value = o.insecure || "true";
-        $("keep").value = o.keep || "";
-        $("remark").value = o.remark || "";
-        const KN = ["quic", "quicv1", "quicinit", "random"],
-          wn = o.wnoise && o.wnoise !== "none" ? o.wnoise : "";
-        $("wnoise").value = !wn ? "" : KN.includes(wn) ? wn : "hex";
-        $("whex").value = wn && !KN.includes(wn) ? wn : "";
-        noiseUI();
-        $("wcount").value = o.wcount || "";
-        $("wdelay").value = o.wdelay || "";
-        $("wsize").value = o.wsize || "";
-        refresh();
-      }
-      function parse(s) {
-        const m = s
-          .trim()
-          .match(/^masque:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?\?([^#]*)(?:#(.*))?$/i);
-        if (!m) return null;
-        const dec = (x) => {
-          try {
-            return decodeURIComponent(x);
-          } catch (e) {
-            return x;
-          }
-        };
-        const p = new URLSearchParams(m[4].replace(/\+/g, "%2B"));
-        return {
-          ip: m[2].replace(/[\[\]]/g, ""),
-          port: m[3],
-          key: dec(m[1]),
-          transport: p.get("transport") || "h2",
-          addr: (p.get("address") || "").split(",").join(", "),
-          mtu: p.get("mtu") || "",
-          dns: p.get("remoteDNS") || "",
-          sni: p.get("sni") || "",
-          insecure: p.get("insecure") === "0" ? "false" : "true",
-          keep: p.get("keepalive") || "",
-          remark: dec(m[5] || ""),
-          wnoise: p.get("wnoise") || "",
-          wcount: p.get("wnoisecount") || "",
-          wdelay: p.get("wnoisedelay") || "",
-          wsize: p.get("wpayloadsize") || "",
-        };
-      }
-      function b64(buf) {
-        let s = "";
-        new Uint8Array(buf).forEach((c) => (s += String.fromCharCode(c)));
-        return btoa(s);
-      }
-      async function copy(t) {
-        try {
-          await navigator.clipboard.writeText(t);
-          toast("Copied");
-        } catch (e) {
-          toast("کپی نشد؛ متن را دستی انتخاب کنید");
-        }
-      }
-      function renderList() {
-        const L = $("list");
-        L.innerHTML = "";
-        if (!saved.length) {
-          L.innerHTML = '<p class="hint">هنوز چیزی ذخیره نشده.</p>';
-          return;
-        }
-        saved.forEach((l, i) => {
-          const d = document.createElement("div");
-          d.className = "item";
-          const s = document.createElement("span");
-          const o = parse(l);
-          s.textContent = (o && o.remark ? o.remark + " · " : "") + (o ? o.ip + ":" + o.port : l);
-          const b = document.createElement("div");
-          b.style.cssText = "display:flex;gap:6px";
-          [
-            ["Copy", () => copy(l)],
-            [
-              "Edit",
-              () => {
-                const x = parse(l);
-                if (x) {
-                  fill(x);
-                  scrollTo(0, 0);
-                }
-              },
-            ],
-            [
-              "✕",
-              () => {
-                saved.splice(i, 1);
-                persist();
-              },
-            ],
-          ].forEach(([t, fn]) => {
-            const k = document.createElement("button");
-            k.textContent = t;
-            k.onclick = fn;
-            b.appendChild(k);
-          });
-          d.append(s, b);
-          L.appendChild(d);
-        });
-      }
-      function persist() {
-        try {
-          localStorage.setItem("masque-saved", JSON.stringify(saved));
-        } catch (e) {}
-        renderList();
-      }
-      F.forEach((i) => $(i).addEventListener("input", refresh));
-      const unb64u = (s) =>
-        Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
-      async function genKey() {
-        const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, [
-          "sign",
-          "verify",
-        ]);
-        const j = await crypto.subtle.exportKey("jwk", k.privateKey);
-        const hdr = [0x30, 0x77, 2, 1, 1, 4, 0x20],
-          mid = [
-            0xa0, 0x0a, 6, 8, 0x2a, 0x86, 0x48, 0xce, 0x3d, 3, 1, 7, 0xa1, 0x44, 3, 0x42, 0, 4,
-          ];
-        const sec1 = new Uint8Array([
-          ...hdr,
-          ...unb64u(j.d),
-          ...mid,
-          ...unb64u(j.x),
-          ...unb64u(j.y),
-        ]);
-        return { priv: b64(sec1), pub: b64(await crypto.subtle.exportKey("spki", k.publicKey)) };
-      }
-      $("bKey").onclick = async () => {
-        $("bKey").classList.add("loading");
-        try {
-          const g = await genKey();
-          let info = null;
-          try {
-            const r = await fetch("api/new", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ pub: g.pub }),
-              signal: AbortSignal.timeout(15000),
-            });
-            if (r.ok) info = await r.json();
-          } catch (e) {}
-          $("key").value =
-            "-----BEGIN EC PRIVATE KEY-----\n" +
-            g.priv.match(/.{1,64}/g).join("\n") +
-            "\n-----END EC PRIVATE KEY-----";
-          const a = info && info.config && info.config.interface && info.config.interface.addresses;
-          if (a) {
-            $("addr").value = [a.v4 + "/32", a.v6 + "/128"].join(", ");
-            if (!$("ip").value) $("ip").value = "162.159.198.2";
-            toast("Registered with Cloudflare ✓");
-          } else toast("فقط کلید محلی ساخته شد (ثبت‌نام نیاز به Worker دارد)");
-          refresh();
-        } catch (e) {
-          toast("ساخت کلید پشتیبانی نشد");
-        } finally {
-          $("bKey").classList.remove("loading");
-        }
-      };
-      $("bPaste").onclick = async () => {
-        let t = "";
-        try {
-          t = await navigator.clipboard.readText();
-        } catch (e) {
-          t = prompt("لینک masque:// را اینجا بچسبانید") || "";
-        }
-        if (!t) return;
-        const o = parse(t);
-        o ? (fill(o), toast("Imported")) : toast("لینک نامعتبر است");
-      };
-      $("bClear").onclick = () => {
-        fill({});
-      };
-      $("bExp").onclick = () => {
-        const o = get();
-        o.ip && o.key ? copy(build(o)) : toast("IP و کلید لازم است");
-      };
-      $("bAdd").onclick = () => {
-        const o = get();
-        if (!o.ip || !o.key) return toast("IP و کلید لازم است");
-        saved.unshift(build(o));
-        persist();
-        toast("Added");
-      };
-      document.querySelectorAll("[data-c]").forEach(
-        (b) =>
-          (b.onclick = () => {
-            const o = get();
-            o.ip && o.key ? copy($(b.dataset.c).textContent) : toast("IP و کلید لازم است");
-          }),
-      );
-      function noiseUI() {
-        const s = $("wnoise").value;
-        $("nx").hidden = !s;
-        $("hexRow").hidden = s !== "hex";
-      }
-      $("wnoise").addEventListener("input", noiseUI);
-      $("whex").addEventListener("input", refresh);
-      let scanning = false,
-        viol = false;
-      document.addEventListener("securitypolicyviolation", () => {
-        viol = true;
-      });
-      async function probe(ip, port, to) {
-        const t0 = performance.now(),
-          c = new AbortController(),
-          id = setTimeout(() => c.abort(), to);
-        try {
-          await fetch("https://" + ip + ":" + port + "/cdn-cgi/trace", {
-            mode: "no-cors",
-            cache: "no-store",
-            signal: c.signal,
-          });
-        } catch (e) {
-          if (c.signal.aborted) {
-            clearTimeout(id);
-            return null;
-          }
-        }
-        clearTimeout(id);
-        return Math.round(performance.now() - t0);
-      }
-      const DEFAULT_IP = "162.159.198.2";
-      $("bIp").onclick = async () => {
-        if (scanning) return;
-        scanning = true;
-        viol = false;
-        const btn = $("bIp"),
-          lab = btn.querySelector("span"),
-          port = v("port"),
-          res = [];
-        let i = 0,
-          done = 0;
-        btn.classList.add("loading");
-        lab.textContent = "0%";
-        const w = async () => {
-          while (i < 256 && !viol) {
-            const ip = "162.159.198." + i++,
-              ms = await probe(ip, port, 2500);
-            done++;
-            if (ms !== null) res.push({ ip, ms });
-            lab.textContent = Math.round(done / 2.56) + "%";
-          }
-        };
-        await Promise.all(Array.from({ length: 32 }, w));
-        let best = null;
-        if (!viol && res.length) {
-          lab.textContent = "…";
-          res.sort((a, b) => a.ms - b.ms);
-          const r = await Promise.all(
-            res.slice(0, 8).map(async (t) => {
-              let m = t.ms;
-              for (let k = 0; k < 3; k++) {
-                const x = await probe(t.ip, port, 2500);
-                if (x !== null && x < m) m = x;
-              }
-              return { ip: t.ip, ms: m };
-            }),
-          );
-          best = r.sort((a, b) => a.ms - b.ms)[0];
-        }
-        $("ip").value = best ? best.ip : DEFAULT_IP;
-        refresh();
-        toast(
-          best
-            ? best.ip + " · " + best.ms + " ms"
-            : viol
-              ? "اسکن در این صفحه ممکن نیست؛ IP پیش‌فرض گذاشته شد"
-              : "IP سالمی پیدا نشد؛ IP پیش‌فرض گذاشته شد",
-        );
-        lab.textContent = "New IP";
-        btn.classList.remove("loading");
-        scanning = false;
-      };
-      $("bHelp").onclick = () => {
-        $("help").hidden = !$("help").hidden;
-      };
-      fill({});
-      renderList();
-    </script>
-  </body>
+<div class="actions">
+<button class="primary" id="bAdd">Add to config</button>
+<button id="bExp">Export to clipboard</button>
+</div>
+<h2>Saved configs</h2>
+<div id="list"></div>
+</main>
+<div id="msg"></div>
+<script>
+const $=id=>document.getElementById(id);
+const F=['ip','port','key','transport','addr','mtu','dns','sni','insecure','keep','remark','wnoise','wcount','wdelay','wsize'];
+const D={port:'443',transport:'h2',addr:'172.16.0.2/32',mtu:'1280',dns:'1.1.1.1',sni:'consumer-masque.cloudflareclient.com',insecure:'true',keep:'5',wcount:'15',wdelay:'1-2',wsize:'5-10'};
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem('masque-saved')||'[]')}catch(e){}
+function toast(t){const m=$('msg');m.textContent=t;m.classList.add('show');setTimeout(()=>m.classList.remove('show'),1400)}
+function v(id){return ($(id).value.trim())||D[id]||''}
+function rawKey(k){return k.replace(/-----[^-]+-----/g,'').replace(/\s+/g,'')}
+function get(){const o={};F.forEach(i=>o[i]=v(i));o.key=rawKey($('key').value);if(o.wnoise==='hex')o.wnoise=$('whex').value.trim().replace(/^0x/i,'');return o}
+function build(o){
+ const q=[['transport',o.transport],['address',o.addr.split(/[,\s]+/).filter(Boolean).join(',')],['mtu',o.mtu],['remoteDNS',o.dns],['sni',o.sni],['insecure',o.insecure==='true'?1:0],['keepalive',o.keep]];
+ if(o.wnoise){q.push(['wnoise',o.wnoise]);if(o.wcount)q.push(['wnoisecount',o.wcount]);if(o.wdelay)q.push(['wnoisedelay',o.wdelay]);if(o.wsize)q.push(['wpayloadsize',o.wsize])}
+ const host=o.ip.includes(':')?'['+o.ip+']':o.ip;
+ return 'masque://'+encodeURIComponent(o.key)+'@'+host+':'+o.port+'?'+q.map(([k,x])=>k+'='+encodeURIComponent(x)).join('&')+(o.remark?'#'+encodeURIComponent(o.remark):'');
+}
+function pem(k){const L=/^MHcCAQEE/.test(k)?'EC PRIVATE KEY':'PRIVATE KEY';return '-----BEGIN '+L+'-----\n'+(k.match(/.{1,64}/g)||[]).join('\n')+'\n-----END '+L+'-----\n'}
+function toJson(o){
+ const ep=(o.ip.includes(':')?'['+o.ip+']':o.ip)+':'+o.port;
+ const st={address:o.addr.split(/[,\s]+/).filter(Boolean),endpoint:ep,keepAlivePeriod:+o.keep,mtu:+o.mtu,privateKey:pem(o.key),remoteDNS:[o.dns],transport:o.transport};
+ if(o.wnoise){st.wnoise=o.wnoise;st.wnoisecount=o.wcount;st.wnoisedelay=o.wdelay;st.wpayloadsize=o.wsize}
+ const j={dns:{hosts:{'geosite:category-porn':'127.0.0.1','domain:googleapis.cn':'googleapis.com'},servers:['8.8.8.8']},
+ inbounds:[{listen:'127.0.0.1',port:10808,protocol:'socks',settings:{auth:'noauth',udp:true,userLevel:8},sniffing:{destOverride:['http','tls'],enabled:true},tag:'socks'},{listen:'127.0.0.1',port:10809,protocol:'http',settings:{userLevel:8},tag:'http'}],
+ log:{access:'none',loglevel:'warning'},
+ outbounds:[{protocol:'masque',settings:st,streamSettings:{network:'tcp',security:'tls',tlsSettings:{allowInsecure:o.insecure==='true',alpn:[o.transport],serverName:o.sni,show:false}},tag:'proxy'},{protocol:'freedom',settings:{},tag:'direct'},{protocol:'blackhole',settings:{response:{type:'http'}},tag:'block'}],
+ remarks:o.remark||'MASQUE',
+ routing:{domainStrategy:'AsIs',rules:[{ip:['8.8.8.8'],outboundTag:'proxy',port:'53',type:'field'},{domain:['domain:ir','geosite:category-ir','geosite:private'],outboundTag:'direct',type:'field'},{ip:['geoip:ir','geoip:private'],outboundTag:'direct',type:'field'},{domain:['geosite:category-porn'],outboundTag:'block',type:'field'},{ip:['10.10.34.34','10.10.34.35','10.10.34.36'],outboundTag:'block',type:'field'}]}};
+ return JSON.stringify(j,null,2)}
+function refresh(){const o=get();$('link').textContent=o.ip&&o.key?build(o):'— IP و Private key را وارد کنید —';$('json').textContent=o.ip&&o.key?toJson(o):'—';['link','json'].forEach(i=>$(i).classList.toggle('fa',!(o.ip&&o.key)))}
+function fill(o){
+ $('ip').value=o.ip||'';$('port').value=o.port||'';$('key').value=o.key?pem(o.key).trim():'';
+ $('transport').value=o.transport||'h2';$('addr').value=o.addr||'';$('mtu').value=o.mtu||'';$('dns').value=o.dns||'';$('sni').value=o.sni||'';
+ $('insecure').value=o.insecure||'true';$('keep').value=o.keep||'';$('remark').value=o.remark||'';
+ const KN=['quic','quicv1','quicinit','random'],wn=o.wnoise&&o.wnoise!=='none'?o.wnoise:'';$('wnoise').value=!wn?'':KN.includes(wn)?wn:'hex';$('whex').value=wn&&!KN.includes(wn)?wn:'';noiseUI();$('wcount').value=o.wcount||'';$('wdelay').value=o.wdelay||'';$('wsize').value=o.wsize||'';refresh()
+}
+function parse(s){
+ const m=s.trim().match(/^masque:\/\/([^@]+)@(\[[^\]]+\]|[^:\/?#]+):(\d+)\/?\?([^#]*)(?:#(.*))?$/i);
+ if(!m)return null;
+ const dec=x=>{try{return decodeURIComponent(x)}catch(e){return x}};
+ const p=new URLSearchParams(m[4].replace(/\+/g,'%2B'));
+ return{ip:m[2].replace(/[\[\]]/g,''),port:m[3],key:dec(m[1]),transport:p.get('transport')||'h2',addr:(p.get('address')||'').split(',').join(', '),mtu:p.get('mtu')||'',dns:p.get('remoteDNS')||'',sni:p.get('sni')||'',insecure:p.get('insecure')==='0'?'false':'true',keep:p.get('keepalive')||'',remark:dec(m[5]||''),wnoise:p.get('wnoise')||'',wcount:p.get('wnoisecount')||'',wdelay:p.get('wnoisedelay')||'',wsize:p.get('wpayloadsize')||''};
+}
+function b64(buf){let s='';new Uint8Array(buf).forEach(c=>s+=String.fromCharCode(c));return btoa(s)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('کپی نشد؛ متن را دستی انتخاب کنید')}}
+function renderList(){
+ const L=$('list');L.innerHTML='';
+ if(!saved.length){L.innerHTML='<p class="hint">هنوز چیزی ذخیره نشده.</p>';return}
+ saved.forEach((l,i)=>{
+  const d=document.createElement('div');d.className='item';
+  const s=document.createElement('span');const o=parse(l);s.textContent=(o&&o.remark?o.remark+' · ':'')+(o?o.ip+':'+o.port:l);
+  const b=document.createElement('div');b.style.cssText='display:flex;gap:6px';
+  [['Copy',()=>copy(l)],['Edit',()=>{const x=parse(l);if(x){fill(x);scrollTo(0,0)}}],['✕',()=>{saved.splice(i,1);persist()}]].forEach(([t,fn])=>{const k=document.createElement('button');k.textContent=t;k.onclick=fn;b.appendChild(k)});
+  d.append(s,b);L.appendChild(d)})
+}
+function persist(){try{localStorage.setItem('masque-saved',JSON.stringify(saved))}catch(e){}renderList()}
+F.forEach(i=>$(i).addEventListener('input',refresh));
+const unb64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function genKey(){
+ const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+ const j=await crypto.subtle.exportKey('jwk',k.privateKey);
+ const hdr=[0x30,0x77,2,1,1,4,0x20],mid=[0xa0,0x0a,6,8,0x2a,0x86,0x48,0xce,0x3d,3,1,7,0xa1,0x44,3,0x42,0,4];
+ const sec1=new Uint8Array([...hdr,...unb64u(j.d),...mid,...unb64u(j.x),...unb64u(j.y)]);
+ return{priv:b64(sec1),pub:b64(await crypto.subtle.exportKey('spki',k.publicKey))};
+}
+$('bKey').onclick=async()=>{
+ $('bKey').classList.add('loading');
+ try{
+  const g=await genKey();let info=null;
+  try{const r=await fetch('api/new',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pub:g.pub}),signal:AbortSignal.timeout(15000)});if(r.ok)info=await r.json()}catch(e){}
+  $('key').value='-----BEGIN EC PRIVATE KEY-----\n'+g.priv.match(/.{1,64}/g).join('\n')+'\n-----END EC PRIVATE KEY-----';
+  const a=info&&info.config&&info.config.interface&&info.config.interface.addresses;
+  if(a){$('addr').value=[a.v4+'/32',a.v6+'/128'].join(', ');if(!$('ip').value)$('ip').value='162.159.198.2';toast('Registered with Cloudflare ✓')}
+  else toast('فقط کلید محلی ساخته شد (ثبت‌نام نیاز به Worker دارد)');
+  refresh();
+ }catch(e){toast('ساخت کلید پشتیبانی نشد')}finally{$('bKey').classList.remove('loading')}};
+$('bPaste').onclick=async()=>{
+ let t='';try{t=await navigator.clipboard.readText()}catch(e){t=prompt('لینک masque:// را اینجا بچسبانید')||''}
+ if(!t)return;const o=parse(t);o?(fill(o),toast('Imported')):toast('لینک نامعتبر است')};
+$('bClear').onclick=()=>{fill({});};
+$('bExp').onclick=()=>{const o=get();o.ip&&o.key?copy(build(o)):toast('IP و کلید لازم است')};
+$('bAdd').onclick=()=>{const o=get();if(!o.ip||!o.key)return toast('IP و کلید لازم است');saved.unshift(build(o));persist();toast('Added')};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const o=get();o.ip&&o.key?copy($(b.dataset.c).textContent):toast('IP و کلید لازم است')});
+function noiseUI(){const s=$('wnoise').value;$('nx').hidden=!s;$('hexRow').hidden=s!=='hex'}
+$('wnoise').addEventListener('input',noiseUI);$('whex').addEventListener('input',refresh);
+let scanning=false,viol=false;
+document.addEventListener('securitypolicyviolation',()=>{viol=true});
+async function probe(ip,port,to){
+ const t0=performance.now(),c=new AbortController(),id=setTimeout(()=>c.abort(),to);
+ try{await fetch('https://'+ip+':'+port+'/cdn-cgi/trace',{mode:'no-cors',cache:'no-store',signal:c.signal})}catch(e){if(c.signal.aborted){clearTimeout(id);return null}}
+ clearTimeout(id);return Math.round(performance.now()-t0)}
+const DEFAULT_IP='162.159.198.2';
+$('bIp').onclick=async()=>{
+ if(scanning)return;scanning=true;viol=false;
+ const btn=$('bIp'),lab=btn.querySelector('span'),port=v('port'),res=[];let i=0,done=0;
+ btn.classList.add('loading');lab.textContent='0%';
+ const w=async()=>{while(i<256&&!viol){const ip='162.159.198.'+(i++),ms=await probe(ip,port,2500);done++;if(ms!==null)res.push({ip,ms});lab.textContent=Math.round(done/2.56)+'%'}};
+ await Promise.all(Array.from({length:32},w));
+ let best=null;
+ if(!viol&&res.length){
+  lab.textContent='…';res.sort((a,b)=>a.ms-b.ms);
+  const r=await Promise.all(res.slice(0,8).map(async t=>{let m=t.ms;for(let k=0;k<3;k++){const x=await probe(t.ip,port,2500);if(x!==null&&x<m)m=x}return{ip:t.ip,ms:m}}));
+  best=r.sort((a,b)=>a.ms-b.ms)[0];
+ }
+ $('ip').value=best?best.ip:DEFAULT_IP;refresh();
+ toast(best?best.ip+' · '+best.ms+' ms':viol?'اسکن در این صفحه ممکن نیست؛ IP پیش‌فرض گذاشته شد':'IP سالمی پیدا نشد؛ IP پیش‌فرض گذاشته شد');
+ lab.textContent='New IP';btn.classList.remove('loading');scanning=false};
+$('bHelp').onclick=()=>{$('help').hidden=!$('help').hidden};
+fill({});renderList();
+</script>
+</body>
 </html>
