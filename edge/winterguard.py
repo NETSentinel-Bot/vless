@@ -26,7 +26,7 @@ ENTRY_PROXY_BASE_NAME = os.environ.get("ENTRY_PROXY_BASE_NAME", "EU-ENTRY")
 MAIN_SELECTOR_GROUP_NAME = os.environ.get("MAIN_SELECTOR_GROUP_NAME", "⚪PROXIES")
 DIALER_URL_TEST_GROUP_NAME = f"🇮🇷AUTO-{DIALER_PROXY_BASE_NAME}"
 ENTRY_URL_TEST_GROUP_NAME = f"🇪🇺AUTO-{ENTRY_PROXY_BASE_NAME}"
-MASQUE_URL_TEST_GROUP_NAME = "AUTO-MASQUE"
+MASQUE_URL_TEST_GROUP_NAME = "🎭AUTO-MASQUE"
 ENTRY_SERVER = "162.159.192.1"
 ENTRY_PORT = 2408
 
@@ -36,7 +36,6 @@ MASQUE_CONFIGS = [
         "name": "MASQUE-01",
         "server": "162.159.198.90",
         "port": 500,
-        "sni": "www.cloudflare.com",
         "private_key": "MHcCAQEEIEH+0J3SjeA8/nWSIWAT+z37prtg/dCCFyZFaZxh+eKYoAoGCCqGSM49AwEHoUQDQgAEsROcukB88dfTeTyj9EgLk2LMviMrg0Ell0Z7tjz78c4RQn3p4rdI1OLAGXKMix+MPdMrX5SYaEpjwJPkocH0Cg==",
         "ip": "172.16.0.2",
         "ipv6": "2606:4700:110:8904:8bf8:d2b9:f16:1f66",
@@ -45,7 +44,6 @@ MASQUE_CONFIGS = [
         "name": "MASQUE-02",
         "server": "162.159.198.171",
         "port": 443,
-        "sni": "profile.activision.com",
         "private_key": "MHcCAQEEIEH+0J3SjeA8/nWSIWAT+z37prtg/dCCFyZFaZxh+eKYoAoGCCqGSM49AwEHoUQDQgAEsROcukB88dfTeTyj9EgLk2LMviMrg0Ell0Z7tjz78c4RQn3p4rdI1OLAGXKMix+MPdMrX5SYaEpjwJPkocH0Cg==",
         "ip": "172.16.0.2",
         "ipv6": "2606:4700:110:8904:8bf8:d2b9:f16:1f66",
@@ -54,7 +52,6 @@ MASQUE_CONFIGS = [
         "name": "MASQUE-03",
         "server": "162.159.198.17",
         "port": 4443,
-        "sni": "tgju.org",
         "private_key": "MHcCAQEEIK+pLLvBNNV366AIXqqoga8KGEOqua8+0mBB1mSzRb7EoAoGCCqGSM49AwEHoUQDQgAEF5WW5QFXDf8Uato4niqZsUAF9kqItM79F2tyeY6+S02d63toZ0TwTERdquYKsgNPbf/NZPtZ5Gpx1CZsS/07jg==",
         "ip": "172.16.0.2",
         "ipv6": "2606:4700:110:88d7:db6d:f4ca:114a:1a11",
@@ -63,13 +60,43 @@ MASQUE_CONFIGS = [
         "name": "MASQUE-04",
         "server": "162.159.198.126",
         "port": 443,
-        "sni": "repo.steampowered.com",
         "private_key": "MHcCAQEEIK+pLLvBNNV366AIXqqoga8KGEOqua8+0mBB1mSzRb7EoAoGCCqGSM49AwEHoUQDQgAEF5WW5QFXDf8Uato4niqZsUAF9kqItM79F2tyeY6+S02d63toZ0TwTERdquYKsgNPbf/NZPtZ5Gpx1CZsS/07jg==",
         "ip": "172.16.0.2",
         "ipv6": "2606:4700:110:88d7:db6d:f4ca:114a:1a11",
     },
 ]
 MASQUE_PROXY_NAMES = [c["name"] for c in MASQUE_CONFIGS]
+
+MASQUE_SNI_POOL = [
+    "tgju.org",
+    "www.cloudflare.com",
+    "repo.steampowered.com",
+    "profile.activision.com",
+    "store.steampowered.com",
+    "dynu.com",
+    "speed.cloudflare.com",
+    "cdnjs.cloudflare.com",
+    "cloudflare.dev",
+    "consumer-masque.cloudflareclient.com",
+    "www.deepseek.com",
+    "www.speedtest.net",
+    "zt-masque.cloudflareclient.com",
+    "www.microsoft.com",
+    "www.apple.com",
+    "www.bing.com",
+    "www.oracle.com",
+    "www.kimi.ai",
+    "www.um.edu.mo",
+    "www.hku.hk",
+    "www.ntu.edu.sg",
+    "www.ox.ac.uk",
+    "www.harvard.edu",
+    "www.mit.edu",
+    "www.stanford.edu",
+    "cdn.jsdelivr.net",
+    "www.visa.cn",
+    "visa.com",
+]
 
 logging.basicConfig(
     level=logging.INFO,
@@ -364,7 +391,8 @@ def build_proxies_block(
         lines.append(f"    dialer-proxy: {DIALER_PROXY_BASE_NAME}-{tag}")
         lines.append("")
 
-    for cfg in MASQUE_CONFIGS:
+    masque_snis = random.sample(MASQUE_SNI_POOL, len(MASQUE_CONFIGS))
+    for cfg, sni in zip(MASQUE_CONFIGS, masque_snis):
         lines.append(f"  - name: {cfg['name']}")
         lines.append("    <<: *masque-common")
         lines.append(f"    private-key: {cfg['private_key']}")
@@ -372,34 +400,27 @@ def build_proxies_block(
         lines.append(f"    ipv6: {cfg['ipv6']}")
         lines.append(f"    server: {cfg['server']}")
         lines.append(f"    port: {cfg['port']}")
-        lines.append(f"    sni: {cfg['sni']}")
+        lines.append(f"    sni: {sni}")
         lines.append("")
 
     return "\n".join(lines)
 
 
 def build_proxy_groups_block(dialer_names, entry_names):
-    all_proxies = (
-        [MASQUE_URL_TEST_GROUP_NAME, ENTRY_URL_TEST_GROUP_NAME]
-        + entry_names
-        + MASQUE_PROXY_NAMES
-        + ["DIRECT"]
-    )
-
     lines = ["proxy-groups:"]
 
     lines.append(f"  - name: {MAIN_SELECTOR_GROUP_NAME}")
     lines.append("    type: select")
-    lines.append("    icon: https://pub-b3ab4c8172fb44e29854df3435aa223d.r2.dev/cf.svg")
+    lines.append("    include-all: true")
+    lines.append("    exclude-filter: DIALER")
     lines.append("    proxies:")
-    for p in all_proxies:
+    for p in [MASQUE_URL_TEST_GROUP_NAME, ENTRY_URL_TEST_GROUP_NAME, "DIRECT"]:
         lines.append(f"      - {p}")
     lines.append("")
 
     lines.append(f"  - name: {DIALER_URL_TEST_GROUP_NAME}")
     lines.append("    type: url-test")
     lines.append("    url: https://www.gstatic.com/generate_204")
-    lines.append("    icon: https://pub-b3ab4c8172fb44e29854df3435aa223d.r2.dev/ir.svg")
     lines.append("    interval: 180")
     lines.append("    tolerance: 50")
     lines.append("    proxies:")
@@ -410,7 +431,6 @@ def build_proxy_groups_block(dialer_names, entry_names):
     lines.append(f"  - name: {ENTRY_URL_TEST_GROUP_NAME}")
     lines.append("    type: url-test")
     lines.append("    url: https://www.gstatic.com/generate_204")
-    lines.append("    icon: https://pub-b3ab4c8172fb44e29854df3435aa223d.r2.dev/eu.svg")
     lines.append("    interval: 180")
     lines.append("    tolerance: 50")
     lines.append("    proxies:")
