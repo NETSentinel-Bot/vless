@@ -1,5 +1,5 @@
 # Generated configs for clash-meta with WireGuard proxies that have amnezia v2 parameters.
-# Time is: 2026-12-01T01:48:28.545429
+# Time is: 2026-12-01T23:30:04.557531
 
 mixed-port: 7890
 ipv6: true
@@ -57,14 +57,14 @@ tun:
 warp-dialer-common: &warp-dialer-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:814c:f0b1:6dff:58f9:fc62/128
+  ipv6: 2606:4700:110:889e:2b1c:ae57:3dd:f918/128
   ip-version: ipv4
-  private-key: iFgY0oNjEa38Of6DMumZp6ugp9Chc2TndI82dc8zm2M=
+  private-key: 8Hmb0ZLDrKuX22/MqTDNDF4qxRG428U4HJuAxmi0UkY=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: D7Fx
+  reserved: r4gu
   udp: true
   mtu: 1280
   amnezia-wg-option:
@@ -75,14 +75,14 @@ warp-dialer-common: &warp-dialer-common
 warp-entry-common: &warp-entry-common
   type: wireguard
   ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8663:49d6:15c8:c62e:1ba/128
+  ipv6: 2606:4700:110:817c:ddff:fb48:ef95:8908/128
   ip-version: ipv4
-  private-key: oBWudkiTsaOcpzGUk8uCy3oJJInjZO8CT9Ner6K+/Vk=
+  private-key: QLAWDwFqnwlI9t7IgFatj+RhSItGvRO0jYqaJ/c8b0o=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   allowed-ips:
     - 0.0.0.0/0
     - ::/0
-  reserved: k2Yg
+  reserved: JUzF
   udp: true
   mtu: 1280
 
@@ -102,8 +102,8 @@ masque-common: &masque-common
 proxies:
   - name: IR-DIALER-01
     <<: *warp-dialer-common
-    server: 188.114.96.189
-    port: 7152
+    server: 188.114.96.18
+    port: 5956
 
   - name: EU-ENTRY-01
     <<: *warp-entry-common
@@ -113,8 +113,8 @@ proxies:
 
   - name: IR-DIALER-02
     <<: *warp-dialer-common
-    server: 188.114.96.184
-    port: 1010
+    server: 188.114.96.179
+    port: 903
 
   - name: EU-ENTRY-02
     <<: *warp-entry-common
@@ -124,8 +124,8 @@ proxies:
 
   - name: IR-DIALER-03
     <<: *warp-dialer-common
-    server: 188.114.96.232
-    port: 7281
+    server: 162.159.195.213
+    port: 945
 
   - name: EU-ENTRY-03
     <<: *warp-entry-common
@@ -135,8 +135,8 @@ proxies:
 
   - name: IR-DIALER-04
     <<: *warp-dialer-common
-    server: 8.6.112.160
-    port: 946
+    server: 8.6.112.60
+    port: 4233
 
   - name: EU-ENTRY-04
     <<: *warp-entry-common
@@ -146,8 +146,8 @@ proxies:
 
   - name: IR-DIALER-05
     <<: *warp-dialer-common
-    server: 188.114.97.85
-    port: 945
+    server: 162.159.195.168
+    port: 2408
 
   - name: EU-ENTRY-05
     <<: *warp-entry-common
@@ -162,7 +162,7 @@ proxies:
     ipv6: 2606:4700:110:8904:8bf8:d2b9:f16:1f66
     server: 162.159.198.90
     port: 500
-    sni: www.kimi.ai
+    sni: profile.activision.com
 
   - name: MASQUE-02
     <<: *masque-common
@@ -171,7 +171,7 @@ proxies:
     ipv6: 2606:4700:110:8904:8bf8:d2b9:f16:1f66
     server: 162.159.198.171
     port: 443
-    sni: www.um.edu.mo
+    sni: zt-masque.cloudflareclient.com
 
   - name: MASQUE-03
     <<: *masque-common
@@ -180,7 +180,7 @@ proxies:
     ipv6: 2606:4700:110:88d7:db6d:f4ca:114a:1a11
     server: 162.159.198.17
     port: 4443
-    sni: www.apple.com
+    sni: store.steampowered.com
 
   - name: MASQUE-04
     <<: *masque-common
@@ -189,7 +189,7 @@ proxies:
     ipv6: 2606:4700:110:88d7:db6d:f4ca:114a:1a11
     server: 162.159.198.126
     port: 443
-    sni: www.bing.com
+    sni: visa.com
 
 proxy-groups:
   - name: ⚪PROXIES
