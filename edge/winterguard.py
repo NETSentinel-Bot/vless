@@ -9,6 +9,7 @@ import time
 
 import requests
 from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
@@ -31,41 +32,14 @@ ENTRY_SERVER = "162.159.192.1"
 ENTRY_PORT = 2408
 
 MASQUE_PUBLIC_KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w=="
-MASQUE_CONFIGS = [
-    {
-        "name": "MASQUE-01",
-        "server": "162.159.198.90",
-        "port": 500,
-        "private_key": "MHcCAQEEIEH+0J3SjeA8/nWSIWAT+z37prtg/dCCFyZFaZxh+eKYoAoGCCqGSM49AwEHoUQDQgAEsROcukB88dfTeTyj9EgLk2LMviMrg0Ell0Z7tjz78c4RQn3p4rdI1OLAGXKMix+MPdMrX5SYaEpjwJPkocH0Cg==",
-        "ip": "172.16.0.2",
-        "ipv6": "2606:4700:110:8904:8bf8:d2b9:f16:1f66",
-    },
-    {
-        "name": "MASQUE-02",
-        "server": "162.159.198.171",
-        "port": 443,
-        "private_key": "MHcCAQEEIEH+0J3SjeA8/nWSIWAT+z37prtg/dCCFyZFaZxh+eKYoAoGCCqGSM49AwEHoUQDQgAEsROcukB88dfTeTyj9EgLk2LMviMrg0Ell0Z7tjz78c4RQn3p4rdI1OLAGXKMix+MPdMrX5SYaEpjwJPkocH0Cg==",
-        "ip": "172.16.0.2",
-        "ipv6": "2606:4700:110:8904:8bf8:d2b9:f16:1f66",
-    },
-    {
-        "name": "MASQUE-03",
-        "server": "162.159.198.17",
-        "port": 4443,
-        "private_key": "MHcCAQEEIK+pLLvBNNV366AIXqqoga8KGEOqua8+0mBB1mSzRb7EoAoGCCqGSM49AwEHoUQDQgAEF5WW5QFXDf8Uato4niqZsUAF9kqItM79F2tyeY6+S02d63toZ0TwTERdquYKsgNPbf/NZPtZ5Gpx1CZsS/07jg==",
-        "ip": "172.16.0.2",
-        "ipv6": "2606:4700:110:88d7:db6d:f4ca:114a:1a11",
-    },
-    {
-        "name": "MASQUE-04",
-        "server": "162.159.198.126",
-        "port": 443,
-        "private_key": "MHcCAQEEIK+pLLvBNNV366AIXqqoga8KGEOqua8+0mBB1mSzRb7EoAoGCCqGSM49AwEHoUQDQgAEF5WW5QFXDf8Uato4niqZsUAF9kqItM79F2tyeY6+S02d63toZ0TwTERdquYKsgNPbf/NZPtZ5Gpx1CZsS/07jg==",
-        "ip": "172.16.0.2",
-        "ipv6": "2606:4700:110:88d7:db6d:f4ca:114a:1a11",
-    },
+MASQUE_ENDPOINTS = [
+    {"name": "MASQUE-01", "server": "162.159.198.90", "port": 500},
+    {"name": "MASQUE-02", "server": "162.159.198.171", "port": 443},
+    {"name": "MASQUE-03", "server": "162.159.198.17", "port": 4443},
+    {"name": "MASQUE-04", "server": "162.159.198.126", "port": 443},
 ]
-MASQUE_PROXY_NAMES = [c["name"] for c in MASQUE_CONFIGS]
+NUM_MASQUE_ACCOUNTS = int(os.environ.get("NUM_MASQUE_ACCOUNTS", 2))
+MASQUE_PROXY_NAMES = [c["name"] for c in MASQUE_ENDPOINTS]
 
 MASQUE_SNI_POOL = [
     "tgju.org",
@@ -292,6 +266,51 @@ def bind_keys(key_type):
         sys.exit(1)
 
 
+
+def generate_masque_keypair():
+    key = ec.generate_private_key(ec.SECP256R1())
+    private_b64 = byte_to_base64(
+        key.private_bytes(
+            encoding=serialization.Encoding.DER,
+            format=serialization.PrivateFormat.TraditionalOpenSSL,
+            encryption_algorithm=serialization.NoEncryption(),
+        )
+    )
+    public_b64 = byte_to_base64(
+        key.public_key().public_bytes(
+            encoding=serialization.Encoding.DER,
+            format=serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+    )
+    return private_b64, public_b64
+
+
+def register_masque_account():
+    private_b64, public_b64 = generate_masque_keypair()
+    result = register_key_on_CF(public_b64)
+    if not result or result.status_code != 200:
+        logger.error(f"MASQUE registration failed: {result.status_code if result else 'N/A'}")
+        sys.exit(1)
+    addresses = result.json().get("config", {}).get("interface", {}).get("addresses", {})
+    v4 = addresses.get("v4")
+    v6 = addresses.get("v6")
+    if not v4 or not v6:
+        logger.error("MASQUE registration response missing interface addresses.")
+        sys.exit(1)
+    return {"private_key": private_b64, "ip": v4, "ipv6": v6}
+
+
+def build_masque_configs():
+    accounts = [register_masque_account() for _ in range(NUM_MASQUE_ACCOUNTS)]
+    per_account = len(MASQUE_ENDPOINTS) // NUM_MASQUE_ACCOUNTS
+    snis = random.sample(MASQUE_SNI_POOL, len(MASQUE_ENDPOINTS))
+    configs = []
+    for i, endpoint in enumerate(MASQUE_ENDPOINTS):
+        account = accounts[min(i // per_account, NUM_MASQUE_ACCOUNTS - 1)]
+        configs.append({**endpoint, **account, "sni": snis[i]})
+        logger.info(f"MASQUE config {endpoint['name']}: {endpoint['server']}:{endpoint['port']} sni={snis[i]}")
+    return configs
+
 ipv4_prefixes = ["8.6.112.", "8.34.70.", "162.159.195.", "188.114.96.", "188.114.97."]
 
 ports_str = os.environ.get(
@@ -319,6 +338,7 @@ def build_proxies_block(
     reserved_entry,
     v4_entry,
     v6_entry,
+    masque_configs,
 ):
     lines = []
 
@@ -391,8 +411,7 @@ def build_proxies_block(
         lines.append(f"    dialer-proxy: {DIALER_PROXY_BASE_NAME}-{tag}")
         lines.append("")
 
-    masque_snis = random.sample(MASQUE_SNI_POOL, len(MASQUE_CONFIGS))
-    for cfg, sni in zip(MASQUE_CONFIGS, masque_snis):
+    for cfg in masque_configs:
         lines.append(f"  - name: {cfg['name']}")
         lines.append("    <<: *masque-common")
         lines.append(f"    private-key: {cfg['private_key']}")
@@ -400,7 +419,7 @@ def build_proxies_block(
         lines.append(f"    ipv6: {cfg['ipv6']}")
         lines.append(f"    server: {cfg['server']}")
         lines.append(f"    port: {cfg['port']}")
-        lines.append(f"    sni: {sni}")
+        lines.append(f"    sni: {cfg['sni']}")
         lines.append("")
 
     return "\n".join(lines)
@@ -481,6 +500,8 @@ def main():
         dialer_names.append(f"{DIALER_PROXY_BASE_NAME}-{tag}")
         entry_names.append(f"{ENTRY_PROXY_BASE_NAME}-{tag}")
 
+    masque_configs = build_masque_configs()
+
     proxies_block = build_proxies_block(
         pairs,
         priv_dialer,
@@ -491,6 +512,7 @@ def main():
         reserved_entry,
         v4_entry,
         v6_entry,
+        masque_configs,
     )
     groups_block = build_proxy_groups_block(dialer_names, entry_names)
 
