@@ -256,7 +256,10 @@ def main():
             + "\n"
         )
         update_interval = "//profile-update-interval: 10\n"
-        sub_info = "//subscription-userinfo: upload = 800306368000; download = 2576980377600; total = 6012954214400; expire = 1794182399\n"
+        expire = int(
+            (datetime.datetime.now() + datetime.timedelta(days=365)).timestamp()
+        )
+        sub_info = f"//subscription-userinfo: upload = 800306368000; download = 2576980377600; total = 6012954214400; expire = {expire}\n"
         profile_web = "//profile-web-page-url: https://github.com/NiREvil/vless\n"
         last_modified = "//last update on: " + formatted_time + "\n"
 
