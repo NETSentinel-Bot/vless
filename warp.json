@@ -2,5 +2,13 @@
 //profile-update-interval: 10
 //subscription-userinfo: upload = 800306368000; download = 2576980377600; total = 6012954214400; expire = 1794182399
 //profile-web-page-url: https://github.com/NiREvil/vless
-//last update on: Thu, 10:49:21
-warp://A1@8.6.112.40:7156#🇮🇷Iran -> warp://A2@188.114.97.61:955?ifp=1-2&ifpm=m5#🇪🇺Europe
+//last update on: Thu, 11:07:01
+aether://?protocol=masque&handshake_via=DE#🇩🇪HandshakeDE
+aether://?protocol=wg-over-masque&nat64=NL#🇳🇱Gool_NL
+aether://?protocol=wg-over-masque&nat64=GB#🇬🇧Gool_GB
+aether://?protocol=wg-over-masque&nat64=FI#🇫🇮Gool_FI
+aether://?protocol=wg-over-masque&nat64=US#🇺🇸Gool_US
+aether://?protocol=wg-over-masque#Gool_Auto
+aether://?protocol=mim&nat64=GB#🇬🇧MiM_GB
+aether://?protocol=masque#MASQUE
+aether://?protocol=masque&transport=h2#MASQUE_H2
