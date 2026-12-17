@@ -62,12 +62,24 @@ main_singbox_path = os.path.join(main_directory, "sing-box.json")
 main_warp_path = os.path.join(main_directory, "warp.json")
 
 
+# Hiddify Aether share links: WARP over MASQUE, registered by the client itself,
+# so no endpoint or key has to be generated here.
+AETHER_LINKS = [
+    "aether://?protocol=masque&handshake_via=DE#🇩🇪HandshakeDE",
+    "aether://?protocol=wg-over-masque&nat64=NL#🇳🇱Gool_NL",
+    "aether://?protocol=wg-over-masque&nat64=GB#🇬🇧Gool_GB",
+    "aether://?protocol=wg-over-masque&nat64=FI#🇫🇮Gool_FI",
+    "aether://?protocol=wg-over-masque&nat64=US#🇺🇸Gool_US",
+    "aether://?protocol=wg-over-masque#Gool_Auto",
+    "aether://?protocol=mim&nat64=GB#🇬🇧MiM_GB",
+    "aether://?protocol=masque#MASQUE",
+    "aether://?protocol=masque&transport=h2#MASQUE_H2",
+]
+
+
 # Function to generate Hiddify config
-def export_Hiddify(t_ips):
-    config_prefix = (
-        f"warp://A1@{t_ips[0]}#{IR_TAG} -> "
-        f"warp://A2@{t_ips[1]}?ifp=1-2&ifpm=m5#{EU_TAG}"
-    )
+def export_Hiddify():
+    config_prefix = "\n".join(AETHER_LINKS)
     formatted_time = datetime.datetime.now().strftime("%A, %d %b %Y, %H:%M")
     return config_prefix, formatted_time
 
@@ -164,7 +176,7 @@ def main():
         Bestip = [generate_warp_endpoint(), generate_warp_endpoint()]
 
         formatted_time = datetime.datetime.now().strftime("%a, %H:%M:%S")
-        config_prefix, _ = export_Hiddify(Bestip)
+        config_prefix, _ = export_Hiddify()
 
         # Hiddify profile details
         title = (
