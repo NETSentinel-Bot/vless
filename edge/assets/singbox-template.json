@@ -1,7 +1,6 @@
 {
   "dns": {
     "final": "proxy-dns",
-    "independent_cache": true,
     "rules": [
       {
         "rule_set": "geosite-ir",
