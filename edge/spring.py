@@ -24,7 +24,7 @@ edge_directory = os.path.join(main_directory, "edge")
 main_singbox_path = os.path.join(main_directory, "sing-box.json")
 main_warp_path = os.path.join(main_directory, "warp.json")
 
-# Hiddify Aether share links: WARP over MASQUE, registered by the client itself,
+# Hiddify share links: WARP over MASQUE, registered by the client itself,
 # so no endpoint or key has to be generated here.
 AETHER_LINKS = [
     "aether://?protocol=masque&handshake_via=DE#🇩🇪HandshakeDE",
@@ -63,14 +63,20 @@ MASQUE_SNI_POOL = [
     "www.apple.com",
     "www.bing.com",
     "www.kimi.ai",
+    "chess.com",
     "dynu.com",
     "visa.com",
+    "tgju.org",
+    "grok.com",
     "www.hku.hk",
     "www.visa.cn",
     "www.mit.edu",
     "www.ox.ac.uk",
+    "hcaptcha.com",
     "www.um.edu.mo",
+    "ws.chatgpt.com",
     "www.ntu.edu.sg",
+    "chat.openai.com",
     "www.harvard.edu",
     "www.stanford.edu",
     "cdn.jsdelivr.net",
@@ -255,7 +261,7 @@ def main():
             + base64.b64encode("Freedom to Dream 🤍".encode()).decode("utf-8")
             + "\n"
         )
-        update_interval = "//profile-update-interval: 10\n"
+        update_interval = "//profile-update-interval: 8\n"
         expire = int(
             (datetime.datetime.now() + datetime.timedelta(days=365)).timestamp()
         )
