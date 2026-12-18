@@ -125,7 +125,8 @@
 [Real Fake Address Gen]: https://github.com/NiREvil/vless/tree/main/real%20address%20generator
 [ShatakVPN]: https://shatakvpn.github.io/ConfigForge-V2Ray
 [ProxyIP Checker Bot]: https://telegram.me/ProxyIPChecker_Bot
-[vauth]: https://github.com/vauth/proxy-ip-tester
+[vauth]: https://proxy-ip.vauth.workers.dev
+[vauth-git]: https://github.com/vauth/proxy-ip-tester
 [YeBeKhe-v2ray]: https://itsyebekhe.github.io/PSG
 [YeBeKhe-T-pro]: https://itsyebekhe.github.io/MTProtoNexus
 [YeBeKhe-Rasad]: https://itsyebekhe.github.io/rasadai
