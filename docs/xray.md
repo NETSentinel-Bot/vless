@@ -1,5 +1,9 @@
 [← بازگشت به صفحه اصلی](../README.md)
 
+
+<!-- link-status:start -->
+![links](https://img.shields.io/badge/links-205%2F246-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-18_Dec_2026-966600?style=flat-square) [Link Status](link-status.md)
+<!-- link-status:end -->
 ## XRAY
 
 > [!NOTE]
@@ -150,7 +154,7 @@ https://raw.githubusercontent.com/Danialsamadi/v2go/refs/heads/main/Splitted-By-
 
 https://raw.githubusercontent.com/VOID-Anonymity/V.O.I.D-VPN_Bypass/refs/heads/main/url_work.txt
 
-https://raw.githubusercontent.com/PrinceVSFX/Adapt-Configs/main/Configs/Black_list.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/PrinceVSFX/Adapt-Configs/main/Configs/Black_list.txt
 
 https://gitverse.ru/api/repos/MishaLan/MishaLan/raw/branch/master/MishaLan.txt
 
@@ -202,7 +206,7 @@ https://raw.githubusercontent.com/iboxz/free-v2ray-collector/main/main/mix.txt
 
 https://raw.githubusercontent.com/aqayerez/MatnOfficial-VPN/refs/heads/main/MatnOfficial
 
-https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/yudou66.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/yudou66.txt
 
 https://raw.githubusercontent.com/hamedp-71/Sub_Checker_Creator/refs/heads/main/final.txt
 
@@ -232,37 +236,37 @@ https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/refs/heads/main/Config/v
 
 https://raw.githubusercontent.com/shabane/kamaji/master/hub/merged.txt
 
-https://raw.githubusercontent.com/AvenCores/goida-vpn-configs/refs/heads/main/githubmirror/1.txt [[AS?]]
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/AvenCores/goida-vpn-configs/refs/heads/main/githubmirror/1.txt [[AS?]]
 
-https://github.com/AvenCores/goida-vpn-configs/raw/refs/heads/main/githubmirror/26.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://github.com/AvenCores/goida-vpn-configs/raw/refs/heads/main/githubmirror/26.txt
 
-https://raw.githubusercontent.com/AvenCores/goida-vpn-configs/refs/heads/main/githubmirror/4.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/AvenCores/goida-vpn-configs/refs/heads/main/githubmirror/4.txt
 
-https://raw.githubusercontent.com/STR97/STRUGOV/refs/heads/main/STR.BYPASS
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/STR97/STRUGOV/refs/heads/main/STR.BYPASS
 
 https://raw.githubusercontent.com/Danialsamadi/v2go/refs/heads/main/AllConfigsSub.txt
 
-https://raw.githubusercontent.com/Firmfox/Proxify/refs/heads/main/v2ray_configs/mixed/subscription-1.txt [[FX?]]
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/Firmfox/Proxify/refs/heads/main/v2ray_configs/mixed/subscription-1.txt [[FX?]]
 
-https://raw.githubusercontent.com/Firmfox/Proxify/refs/heads/main/v2ray_configs/mixed/subscription-2.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/Firmfox/Proxify/refs/heads/main/v2ray_configs/mixed/subscription-2.txt
 
-https://raw.githubusercontent.com/Firmfox/Proxify/refs/heads/main/v2ray_configs/seperated_by_protocol/shadowsocks.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/Firmfox/Proxify/refs/heads/main/v2ray_configs/seperated_by_protocol/shadowsocks.txt
 
 https://raw.githubusercontent.com/LalatinaHub/Mineral/refs/heads/master/result/nodes
 
 https://raw.githubusercontent.com/Farid-Karimi/Config-Collector/refs/heads/main/mixed_iran.txt
 
-https://github.com/Epodonios/v2ray-configs/raw/main/Splitted-By-Protocol/ss.txt [[EP?]]
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://github.com/Epodonios/v2ray-configs/raw/main/Splitted-By-Protocol/ss.txt [[EP?]]
 
-https://github.com/Epodonios/v2ray-configs/raw/main/Splitted-By-Protocol/vmess.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://github.com/Epodonios/v2ray-configs/raw/main/Splitted-By-Protocol/vmess.txt
 
-https://github.com/Epodonios/v2ray-configs/raw/main/Splitted-By-Protocol/trojan.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://github.com/Epodonios/v2ray-configs/raw/main/Splitted-By-Protocol/trojan.txt
 
 https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/refs/heads/main/subscriptions/v2ray/super-sub.txt [[MG?]]
 
 https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/refs/heads/main/subscriptions/v2ray/all_sub.txt
 
-https://raw.githubusercontent.com/itsyebekhe/PSG/main/subscriptions/nekobox/mix.json [[YB?]]
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/itsyebekhe/PSG/main/subscriptions/nekobox/mix.json [[YB?]]
 
 https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub1.txt
 
@@ -302,7 +306,7 @@ https://raw.githubusercontent.com/mohamadfg-dev/telegram-v2ray-configs-collector
 
 https://shadowmere.xyz/api/b64sub [[SW?]]
 
-https://openproxylist.com/v2ray/
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://openproxylist.com/v2ray/
 
 https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/sub/fragment
 
@@ -336,11 +340,11 @@ https://raw.githubusercontent.com/itsyebekhe/PSG/refs/heads/main/subscriptions/x
 
 https://raw.githubusercontent.com/itsyebekhe/PSG/refs/heads/main/subscriptions/xray/vmess
 
-https://raw.githubusercontent.com/lagzian/IranConfigCollector/main/Base64.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/lagzian/IranConfigCollector/main/Base64.txt
 
-https://raw.githubusercontent.com/lagzian/SS-Collector/refs/heads/main/SS/TrinityBase
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/lagzian/SS-Collector/refs/heads/main/SS/TrinityBase
 
-https://raw.githubusercontent.com/MahsaNetConfigTopic/config/refs/heads/main/xray_final.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/MahsaNetConfigTopic/config/refs/heads/main/xray_final.txt
 
 https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/vless.txt [[HC?]]
 
@@ -352,7 +356,7 @@ https://raw.githubusercontent.com/AzadNetCH/Clash/main/AzadNet.txt
 
 https://raw.githubusercontent.com/Leon406/SubCrawler/refs/heads/main/sub/share/a11
 
-https://raw.githubusercontent.com/imalrzai/ExclaveVirtual/refs/heads/main/ExclaveVirtual
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/imalrzai/ExclaveVirtual/refs/heads/main/ExclaveVirtual
 
 https://raw.githubusercontent.com/youfoundamin/V2rayCollector/main/mixed_iran.txt [[YA?]]
 
@@ -376,11 +380,11 @@ https://raw.githubusercontent.com/HosseinKoofi/GO_V2rayCollector/main/vless_iran
 
 https://raw.githubusercontent.com/HosseinKoofi/GO_V2rayCollector/main/ss_iran.txt
 
-https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/refs/heads/main/ss_configs.txt [[EB?]]
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/refs/heads/main/ss_configs.txt [[EB?]]
 
-https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/refs/heads/main/V2Ray-Config-By-EbraSha.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/refs/heads/main/V2Ray-Config-By-EbraSha.txt
 
-https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/refs/heads/main/vmess_configs.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/refs/heads/main/vmess_configs.txt
 
 https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Vmess.txt [[AG?]]
 
@@ -392,13 +396,13 @@ https://raw.githubusercontent.com/Stinsonysm/GO_V2rayCollector/refs/heads/main/t
 
 https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector_Py/refs/heads/main/sub/Mix/mix.txt [[MT?]]
 
-https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector_Py/refs/heads/main/sub/United%20States/config.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector_Py/refs/heads/main/sub/United%20States/config.txt
 
 https://raw.githubusercontent.com/liketolivefree/kobabi/main/sub.txt [[LK?]]
 
 https://raw.githubusercontent.com/liketolivefree/kobabi/main/sub_all.txt
 
-https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Hysteria2.txt [[10i?]]
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Hysteria2.txt [[10i?]]
 
 https://raw.githubusercontent.com/10ium/V2ray-Config/main/Splitted-By-Protocol/hysteria2.txt
 
@@ -416,13 +420,13 @@ https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/outp
 
 https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Trojan.txt
 
-https://raw.githubusercontent.com/Epodonios/v2ray-configs/refs/heads/main/Sub1.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/Epodonios/v2ray-configs/refs/heads/main/Sub1.txt
 
-https://raw.githubusercontent.com/Epodonios/v2ray-configs/refs/heads/main/Sub2.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/Epodonios/v2ray-configs/refs/heads/main/Sub2.txt
 
-https://raw.githubusercontent.com/Epodonios/v2ray-configs/refs/heads/main/Sub3.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/Epodonios/v2ray-configs/refs/heads/main/Sub3.txt
 
-https://github.com/Epodonios/v2ray-configs/raw/main/All_Configs_base64_Sub.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://github.com/Epodonios/v2ray-configs/raw/main/All_Configs_base64_Sub.txt
 
 https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub1.txt
 
@@ -434,17 +438,17 @@ https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub4.txt
 
 https://raw.githubusercontent.com/aqayerez/MatnOfficial-VPN/refs/heads/main/MatnOfficial
 
-https://raw.githubusercontent.com/V2RAYCONFIGSPOOL/V2RAY_SUB/refs/heads/main/v2ray_configs.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/V2RAYCONFIGSPOOL/V2RAY_SUB/refs/heads/main/v2ray_configs.txt
 
 https://raw.githubusercontent.com/bamdad23/JavidnamanIran/refs/heads/main/WS%2BHysteria2 [[JN?]]
 
-https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/telegram/popular_channels_1 [[MS?]]
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/telegram/popular_channels_1 [[MS?]]
 
-https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/telegram/popular_channels_2
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/telegram/popular_channels_2
 
-https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/subs/hysteria
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/subs/hysteria
 
-https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/subs/hy2
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/subs/hy2
 
 https://raw.githubusercontent.com/ndsphonemy/proxy-sub/refs/heads/main/speed.txt
 
@@ -460,7 +464,7 @@ https://raw.githubusercontent.com/AzadNetCH/Clash/refs/heads/main/AzadNet_iOS.tx
 
 https://raw.githubusercontent.com/Proxydaemitelegram/Proxydaemi44/refs/heads/main/Proxydaemi44 [[PR?]]
 
-https://raw.githubusercontent.com/MrMohebi/xray-proxy-grabber-telegram/refs/heads/master/collected-proxies/xray-json-full/actives_all.json
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/MrMohebi/xray-proxy-grabber-telegram/refs/heads/master/collected-proxies/xray-json-full/actives_all.json
 
 https://raw.githubusercontent.com/Created-By/Telegram-Eag1e_YT/refs/heads/main/%40Eag1e_YT
 
@@ -470,7 +474,7 @@ https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub7.txt
 
 https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub8.txt
 
-https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub9.txt
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Sub9.txt
 
 https://azadnet05.pages.dev/sub/4d794980-54c0-4fcb-8def-c2beaecadbad#EN-Normal
 

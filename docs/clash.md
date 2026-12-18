@@ -1,5 +1,9 @@
 [← بازگشت به صفحه اصلی](../README.md)
 
+
+<!-- link-status:start -->
+![links](https://img.shields.io/badge/links-81%2F94-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-18_Dec_2026-966600?style=flat-square) [Link Status](link-status.md)
+<!-- link-status:end -->
 ## CLASH
 
 > [!NOTE]
@@ -34,7 +38,7 @@ https://etoneya.su/main.yaml
 
 https://proxypool.link/clash/proxies
 
-http://66.42.50.118:12580/clash/proxies
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) http://66.42.50.118:12580/clash/proxies
 
 https://raw.githubusercontent.com/SnapdragonLee/SystemProxy/master/dist/clash_config_extra.yaml
 
@@ -42,7 +46,7 @@ https://raw.githubusercontent.com/dalazhi/v2ray/refs/heads/main/data/mihomo-1.ya
 
 https://raw.githubusercontent.com/free18/v2ray/refs/heads/main/c.yaml
 
-https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta.yaml
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta.yaml
 
 https://raw.githubusercontent.com/iampedii/whitedns-sub/refs/heads/main/mihomo.yaml
 
@@ -74,7 +78,7 @@ https://raw.githubusercontent.com/10ium/free-config/refs/heads/main/free-mihomo-
 
 https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/refs/heads/main/Clash_Movaghat
 
-https://raw.githubusercontent.com/lagzian/TVC/main/lite/subscriptions/meta/mix [[LG?]]
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/lagzian/TVC/main/lite/subscriptions/meta/mix [[LG?]]
 
 https://raw.githubusercontent.com/liketolivefree/kobabi/main/clash_mt_ir_prov_spr.yaml [[KB?]]
 
@@ -136,25 +140,25 @@ https://raw.githubusercontent.com/10ium/MihomoSaz/main/Sublist/F0rc3Run_XX.yaml
 
 https://raw.githubusercontent.com/10ium/MihomoSaz/main/Sublist/shatakvpn.yaml
 
-https://raw.githubusercontent.com/coldwater-10/Vpnclashfa/refs/heads/main/V2Hub5.yaml [CW?]
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/coldwater-10/Vpnclashfa/refs/heads/main/V2Hub5.yaml [CW?]
 
-https://raw.githubusercontent.com/coldwater-10/Vpnclashfa/main/V2Hub4.yaml
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/coldwater-10/Vpnclashfa/main/V2Hub4.yaml
 
-https://raw.githubusercontent.com/coldwater-10/Vpnclashfa/main/V2Hub3.yaml
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/coldwater-10/Vpnclashfa/main/V2Hub3.yaml
 
 https://raw.githubusercontent.com/valid7996/Gozargah/refs/heads/main/Gozargah.yaml
 
-https://raw.githubusercontent.com/aiboboxx/clashfree/refs/heads/main/clash.yml
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/aiboboxx/clashfree/refs/heads/main/clash.yml
 
 https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
 
-https://raw.githubusercontent.com/coldwater-10/Vpnclashfa/refs/heads/main/FreeVPNHomes.yaml
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/coldwater-10/Vpnclashfa/refs/heads/main/FreeVPNHomes.yaml
 
 https://raw.githubusercontent.com/go4sharing/sub/main/sub.yaml
 
-https://raw.githubusercontent.com/coldwater-10/Vpnclashfa/main/meta/ermaozi.yaml
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/coldwater-10/Vpnclashfa/main/meta/ermaozi.yaml
 
-https://raw.githubusercontent.com/mfuu/v2ray/master/clash.yaml
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/mfuu/v2ray/master/clash.yaml
 
 https://raw.githubusercontent.com/misersun/config003/main/config_all.yaml
 
@@ -164,7 +168,7 @@ https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/refs/heads/main/Clash_T%
 
 https://raw.githubusercontent.com/darkvpnapp/CloudflarePlus/refs/heads/main/clash.yaml [[PI?]]
 
-https://clash.221207.xyz/pubclashyaml
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://clash.221207.xyz/pubclashyaml
 
 https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
 
