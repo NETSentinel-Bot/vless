@@ -3,10 +3,13 @@
 
 <br><br/>
 
-## 🆕 تازه‌ها
+<p align="left">
+  <img src="https://latex.codecogs.com/svg.image?\huge&space;{\color{&hash;C39026}\mathrm{NEW}\;{\color{&hash;966600}\mathrm{LINKS}}" width="260px" </p>
 
-- **۱۸ دسامبر ۲۰۲۶** — README مرتب شد: هیچ لینکی حذف نشده، فقط هر بخش به صفحه خودش در پوشه `docs/` منتقل شد تا پیدا کردنش راحت‌تر بشه. از این به بعد لینک‌های تازه همین‌جا با تاریخ اعلام می‌شن.
-- **۱۷ دسامبر ۲۰۲۶** — ساب sing-box با کانفیگ‌های MASQUE به‌روز شد؛ برای استفاده ازش کلاینت sing-box باید نسخه **1.15.0-beta.1** یا بالاتر باشه. ساب Hiddify هم به لینک‌های MASQUE منتقل شد.
+## تازه‌ها
+
+- ![18 Dec 2026](https://img.shields.io/badge/18_Dec_2026-966600?style=flat-square) README مرتب شد: هیچ لینکی حذف نشده، فقط هر بخش به صفحه خودش در پوشه `docs/` منتقل شد تا پیدا کردنش راحت‌تر بشه. از این به بعد لینک‌های تازه همین‌جا با تاریخ اعلام می‌شن.
+- ![17 Dec 2026](https://img.shields.io/badge/17_Dec_2026-966600?style=flat-square) ![NEW](https://img.shields.io/badge/NEW-C39026?style=flat-square) ساب sing-box با کانفیگ‌های MASQUE به‌روز شد؛ برای استفاده ازش کلاینت sing-box باید نسخه **1.15.0-beta.1** یا بالاتر باشه. ساب Hiddify هم به لینک‌های MASQUE منتقل شد.
 
 ## پیشنهاد فعلی
 
