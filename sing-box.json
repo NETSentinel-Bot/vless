@@ -61,22 +61,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "www.oracle.com",
+        "server_name": "www.microsoft.com",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIH/MIGmoAMCAQICFAtvSj0D/0Fw/olEFzKNnJF30C7rMAoGCCqGSM49BAMCMAAw",
-          "HhcNMjYxMjE4MDgxMzAzWhcNMjcwMTE4MDgxMzAzWjAAMFkwEwYHKoZIzj0CAQYI",
-          "KoZIzj0DAQcDQgAEUid+X+HYqa3gVxs+mATrns92RbW3vdrUR7cCPxZ4TtWEECpG",
-          "UA/6PQBK7GfiiH+MEJZaRknd3CazScv7eQhOhTAKBggqhkjOPQQDAgNIADBFAiEA",
-          "89+r/0lguBg/zCYfrhn2EcED1S38bkH/5mxRNYHPs8QCIFzpFDTYF33gtmIb5QG9",
-          "5PynpCvfcgfzkEF2OG0vFDc6",
+          "MIH+MIGmoAMCAQICFBhb45eTUv5SJumYH5US/NxiWsV0MAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjE4MTUzMTE2WhcNMjcwMTE4MTUzMTE2WjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAEPDudDeV0Zy4lfewPkYYgyOHexjTQKxh44L0YSmOCtiO7JD2G",
+          "8NTzxRsGpAfIKNyi2cokWdzDj68TQZ+5Qo0eXjAKBggqhkjOPQQDAgNHADBEAiAB",
+          "vxRM5G4NchrfrThhQNPqWMq3HfHIIOS84Iyj4YYGxgIgJ9lRppWSyfs3OJw7OHnC",
+          "+ia/rkmlobB9BoFFXNRdkzc=",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIBamy2ByZRHNpzN0gx09Js1fvrahedtSSL14ngwrHF5FoAoGCCqGSM49",
-          "AwEHoUQDQgAEUid+X+HYqa3gVxs+mATrns92RbW3vdrUR7cCPxZ4TtWEECpGUA/6",
-          "PQBK7GfiiH+MEJZaRknd3CazScv7eQhOhQ==",
+          "MHcCAQEEIEC2HvSCS2G4uWoOzR1h5KU+dAa3ur+2MLhdbekBHhtZoAoGCCqGSM49",
+          "AwEHoUQDQgAEPDudDeV0Zy4lfewPkYYgyOHexjTQKxh44L0YSmOCtiO7JD2G8NTz",
+          "xRsGpAfIKNyi2cokWdzDj68TQZ+5Qo0eXg==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -85,7 +85,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:8431:d3f0:981e:3a4:f97/128"
+        "2606:4700:110:8b3a:5c8c:7045:dda:5a1a/128"
       ],
       "mtu": 1280
     },
@@ -107,22 +107,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "www.speedtest.net",
+        "server_name": "repo.steampowered.com",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIH9MIGloAMCAQICEypi+/KS6iif7LpgA6QI3qYygXUwCgYIKoZIzj0EAwIwADAe",
-          "Fw0yNjEyMTgwODEzMDNaFw0yNzAxMTgwODEzMDNaMAAwWTATBgcqhkjOPQIBBggq",
-          "hkjOPQMBBwNCAARSJ35f4dipreBXGz6YBOuez3ZFtbe92tRHtwI/FnhO1YQQKkZQ",
-          "D/o9AErsZ+KIf4wQllpGSd3cJrNJy/t5CE6FMAoGCCqGSM49BAMCA0cAMEQCIDIT",
-          "8DzSJHEJ5NGJvBo6/mHgONz5oJHJzx5SsqlJfQWgAiAgDVVw2fYCTSFoVZBk/ut2",
-          "+LLTFM9KNxImbzcBiKRgCw==",
+          "MIH/MIGmoAMCAQICFDqoBi288t5MtaHm5drVOVRzcv9DMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjE4MTUzMTE2WhcNMjcwMTE4MTUzMTE2WjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAEPDudDeV0Zy4lfewPkYYgyOHexjTQKxh44L0YSmOCtiO7JD2G",
+          "8NTzxRsGpAfIKNyi2cokWdzDj68TQZ+5Qo0eXjAKBggqhkjOPQQDAgNIADBFAiEA",
+          "sSyS/NjDnb5POcVXii/eHjsXaa6jIx0qhQUf3MNXZ4MCIHtulA05h+eGyjSD6Rze",
+          "FC28KjwTg8AwQSuVV/iowhe5",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEIBamy2ByZRHNpzN0gx09Js1fvrahedtSSL14ngwrHF5FoAoGCCqGSM49",
-          "AwEHoUQDQgAEUid+X+HYqa3gVxs+mATrns92RbW3vdrUR7cCPxZ4TtWEECpGUA/6",
-          "PQBK7GfiiH+MEJZaRknd3CazScv7eQhOhQ==",
+          "MHcCAQEEIEC2HvSCS2G4uWoOzR1h5KU+dAa3ur+2MLhdbekBHhtZoAoGCCqGSM49",
+          "AwEHoUQDQgAEPDudDeV0Zy4lfewPkYYgyOHexjTQKxh44L0YSmOCtiO7JD2G8NTz",
+          "xRsGpAfIKNyi2cokWdzDj68TQZ+5Qo0eXg==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -131,7 +131,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:8431:d3f0:981e:3a4:f97/128"
+        "2606:4700:110:8b3a:5c8c:7045:dda:5a1a/128"
       ],
       "mtu": 1280
     },
@@ -153,22 +153,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "repo.steampowered.com",
+        "server_name": "ws.chatgpt.com",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIH/MIGmoAMCAQICFCdRJ2HHyRLbAIhPL2/vLCM4J6+rMAoGCCqGSM49BAMCMAAw",
-          "HhcNMjYxMjE4MDgxMzAzWhcNMjcwMTE4MDgxMzAzWjAAMFkwEwYHKoZIzj0CAQYI",
-          "KoZIzj0DAQcDQgAET0iPfIYFbmX7A6pywvAgDQ/5nDku0iyyJT8pVKTgOL8MFWVS",
-          "V0F2XXXff5akDY31ybDFvBQVhxxG+GPGQIE2PDAKBggqhkjOPQQDAgNIADBFAiEA",
-          "ujUljp2FZBDxnrrbFKHidUBBaAItrffS+6uDXTb5OeUCIEntA0GjIDIZZYvHgs1d",
-          "1RjEelwAZG8Omc7q3fXluJOD",
+          "MIH+MIGmoAMCAQICFC1wiJhAMixQnvLj+/vBlaBbQInRMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjE4MTUzMTE2WhcNMjcwMTE4MTUzMTE2WjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAE2pcwvMP4C2tnoKqcQZT2vhGQBjxNKx87iwc/S2qHFFBf+YmR",
+          "fg4C6BR/QJWnTjixQNpyK51j9C3rQy/N/SnWETAKBggqhkjOPQQDAgNHADBEAiAM",
+          "pYxZGM4F5dMn6GVLPB77GV8FybcTFLXfXBvPVoXIZgIgXZSERqTYVPcuLG/N0Ys8",
+          "2XYAl7hok3E0qNOf4y2NyZk=",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEILE7/N+JFLFFslqJ0/VLgWhSc8K+LJD9ff9QMvRBhKR4oAoGCCqGSM49",
-          "AwEHoUQDQgAET0iPfIYFbmX7A6pywvAgDQ/5nDku0iyyJT8pVKTgOL8MFWVSV0F2",
-          "XXXff5akDY31ybDFvBQVhxxG+GPGQIE2PA==",
+          "MHcCAQEEIEephmjQkC30amBScGcXf2U2iftT+Y3c3HZsEXq4VBhMoAoGCCqGSM49",
+          "AwEHoUQDQgAE2pcwvMP4C2tnoKqcQZT2vhGQBjxNKx87iwc/S2qHFFBf+YmRfg4C",
+          "6BR/QJWnTjixQNpyK51j9C3rQy/N/SnWEQ==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -177,7 +177,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:8b47:3bda:dc6f:b7d:a2b0/128"
+        "2606:4700:110:8580:233b:9bbf:42f3:2c3b/128"
       ],
       "mtu": 1280
     },
@@ -199,22 +199,22 @@
       "capsule_include_context_id": false,
       "tls": {
         "enabled": true,
-        "server_name": "www.stanford.edu",
+        "server_name": "cdn.jsdelivr.net",
         "client_certificate": [
           "-----BEGIN CERTIFICATE-----",
-          "MIIBADCBpqADAgECAhQ+Vey0OI8ezJc9UeLk+Ho0+pQuNDAKBggqhkjOPQQDAjAA",
-          "MB4XDTI2MTIxODA4MTMwM1oXDTI3MDExODA4MTMwM1owADBZMBMGByqGSM49AgEG",
-          "CCqGSM49AwEHA0IABE9Ij3yGBW5l+wOqcsLwIA0P+Zw5LtIssiU/KVSk4Di/DBVl",
-          "UldBdl1133+WpA2N9cmwxbwUFYccRvhjxkCBNjwwCgYIKoZIzj0EAwIDSQAwRgIh",
-          "AIv+b5MenjEX61diJjeFYD7iRJMx9YEKIlxOzoNI7GmzAiEAjepVjm+ds2mmGJIP",
-          "LZCRfxtawiysYY8StS6sMn851LQ=",
+          "MIH/MIGmoAMCAQICFAKXNvJzPv9XU3NTMI13xb5sMg0vMAoGCCqGSM49BAMCMAAw",
+          "HhcNMjYxMjE4MTUzMTE2WhcNMjcwMTE4MTUzMTE2WjAAMFkwEwYHKoZIzj0CAQYI",
+          "KoZIzj0DAQcDQgAE2pcwvMP4C2tnoKqcQZT2vhGQBjxNKx87iwc/S2qHFFBf+YmR",
+          "fg4C6BR/QJWnTjixQNpyK51j9C3rQy/N/SnWETAKBggqhkjOPQQDAgNIADBFAiAM",
+          "RwRSA6ldIonbi5Vv1U7hZz2GpI04itwJbkJ3V+mFnQIhAPnWZ0PfNfEiVY8ISn2f",
+          "K5o0p7ibyHPG1MnwtB3Htr56",
           "-----END CERTIFICATE-----"
         ],
         "client_key": [
           "-----BEGIN EC PRIVATE KEY-----",
-          "MHcCAQEEILE7/N+JFLFFslqJ0/VLgWhSc8K+LJD9ff9QMvRBhKR4oAoGCCqGSM49",
-          "AwEHoUQDQgAET0iPfIYFbmX7A6pywvAgDQ/5nDku0iyyJT8pVKTgOL8MFWVSV0F2",
-          "XXXff5akDY31ybDFvBQVhxxG+GPGQIE2PA==",
+          "MHcCAQEEIEephmjQkC30amBScGcXf2U2iftT+Y3c3HZsEXq4VBhMoAoGCCqGSM49",
+          "AwEHoUQDQgAE2pcwvMP4C2tnoKqcQZT2vhGQBjxNKx87iwc/S2qHFFBf+YmRfg4C",
+          "6BR/QJWnTjixQNpyK51j9C3rQy/N/SnWEQ==",
           "-----END EC PRIVATE KEY-----"
         ],
         "certificate_public_key_sha256": [
@@ -223,7 +223,7 @@
       },
       "address": [
         "172.16.0.2/32",
-        "2606:4700:110:8b47:3bda:dc6f:b7d:a2b0/128"
+        "2606:4700:110:8580:233b:9bbf:42f3:2c3b/128"
       ],
       "mtu": 1280
     }
