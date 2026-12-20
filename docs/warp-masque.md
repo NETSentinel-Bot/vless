@@ -1,6 +1,5 @@
 [← بازگشت به صفحه اصلی](../README.md)
 
-
 <!-- link-status:start -->
 ![links](https://img.shields.io/badge/links-76%2F94-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-18_Dec_2026-966600?style=flat-square) [Link Status](link-status.md)
 <!-- link-status:end -->
@@ -62,11 +61,7 @@ https://free2.vpny.net:2096/sub/Kevin-US-NYC?format=json
 
 https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/sing-box.json [[Ni?]]
 
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/JavidnamanIran-at-Telegram/sing-box_sub/refs/heads/main/sing-box_sub.txt [[JN?]]
-
 https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/sub/proton-wire.json
-
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/4n0nymou3/Universal-Proxy-Finder/master/Output/singbox_subscription.json [[ANO?]]
 
 https://raw.githubusercontent.com/arshiacomplus/WoW-fix/main/sing-box.json
 
@@ -82,18 +77,9 @@ https://raw.githubusercontent.com/liketolivefree/kobabi/main/singbox_l.json [[LK
 
 https://channel-freevpnhomes-subscription.shampoosirsehat.homes [[ME?]]
 
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/liketolivefree/kobabi/main/singbox_fkip.json
-
 https://raw.githubusercontent.com/liketolivefree/kobabi/main/singbox_rs.json
 
 <br><br/>
-
-### Warp for [Nekobox]
-
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/sub/nekobox-wg.txt
-
-**Warp for [Husi]**  
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/sub/husi-wg.txt
 
 **Warp for [Exclave]**  
 https://raw.githubusercontent.com/EEvanescence/4Diana/main/By-protocol/warp.txt
@@ -123,18 +109,12 @@ https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/warp.json
 **Custom Warp—Hiddify [[GA?]]**  
 https://v2.alicivil.workers.dev/?protocol=wireguard&ip=188.114.99.137&output=hiddify
 
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/itsyebekhe/PSG/main/subscriptions/warp/config [[YB?]]
-
 **Warp On Warp [[TD?]]**  
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/darknessm427/WoW/refs/heads/main/subwarp/warp
 
 **Warp + Proton for Hiddify with DNS clean**  
 https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/sub/proton-wire.json
 
 **Some warp configs for Hidify [[MS?]]**
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/subs/warp
-
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/4n0nymou3/ss-config-updater/refs/heads/main/configs.txt [[ANO?]]
 
 <br><br/>
 
@@ -162,8 +142,6 @@ https://raw.githubusercontent.com/arshiacomplus/WoW-fix/main/Xray-WoW.json [[AR?
 https://raw.githubusercontent.com/ndsphonemy/proxy-sub/refs/heads/main/wg.txt
 
 https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/WireGuard.txt [[10i?]]
-
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/subs/wireguard [[MS?]]
 
 <br/>
 
@@ -597,8 +575,6 @@ https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/sub/clash-meta-w
 https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/sub/clash-meta.yml
 
 https://raw.githubusercontent.com/DarknessShade/WoW/refs/heads/main/clash-wg.yml [[DS?]]
-
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/hamedp-71/test_clash_warp/main/test.yaml [[HP?]]
 
 https://raw.githubusercontent.com/hamedp-71/Clash_New/refs/heads/main/hp.yaml
 
