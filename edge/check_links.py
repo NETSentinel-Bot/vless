@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check every link in README.md and docs/*.md and publish the result.
 
-Design (agreed with the repo owner):
-  - a gold summary badge at the top of each docs page
+Design:
+  - a badge at the top of each docs page
     (alive/total + last-check date, shields.io, colour 966600)
   - only definitely-dead links (HTTP 404/410) get a red badge inline,
     so pages stay light and scrollable
@@ -12,7 +12,7 @@ Nothing is ever deleted here; the report is for a human decision.
 A link being reachable from GitHub Actions does not prove it works
 from inside Iran, and vice versa.
 
-Stdlib only. Run from the repo root:  python3 tools/check_links.py
+Stdlib only. Run from the repo root:  python3 edge/check_links.py
 Optional: GITHUB_TOKEN env enables "stale repo" detection for
 raw.githubusercontent.com links (source repo not pushed in 180+ days).
 """
@@ -35,7 +35,7 @@ TODAY = datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y")
 TIMEOUT = 12
 WORKERS = 4
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+      "(KHTML, like Gecko) Chrome/159.0.8154.112 Safari/537.36")
 
 # Decorative images are not subscription/content links; checking them
 # would only add noise (and hundreds of flag/badge requests).
@@ -271,8 +271,8 @@ def main():
         "> سالم بودن لینک از سمت سرور گیت‌هاب یعنی فایلش وجود داره،",
         "> نه لزوماً اینکه داخل ایران هم کار می‌کنه.",
         "",
-        "| وضعیت | تعداد |",
-        "| :---- | -----: |",
+        "| **وضعیت** | **تعداد** |",
+        "| ------ | ------ |",
     ]
     for category in ("ok", "dead", "empty", "stale", "http-error", "unreachable"):
         if counts.get(category):
