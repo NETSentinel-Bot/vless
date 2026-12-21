@@ -153,8 +153,6 @@ https://raw.githubusercontent.com/Danialsamadi/v2go/refs/heads/main/Splitted-By-
 
 https://raw.githubusercontent.com/VOID-Anonymity/V.O.I.D-VPN_Bypass/refs/heads/main/url_work.txt
 
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/PrinceVSFX/Adapt-Configs/main/Configs/Black_list.txt
-
 https://gitverse.ru/api/repos/MishaLan/MishaLan/raw/branch/master/MishaLan.txt
 
 https://raw.githubusercontent.com/zieng2/wl/main/vless_universal.txt
@@ -204,8 +202,6 @@ https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/refs/heads/main/Reality
 https://raw.githubusercontent.com/iboxz/free-v2ray-collector/main/main/mix.txt
 
 https://raw.githubusercontent.com/aqayerez/MatnOfficial-VPN/refs/heads/main/MatnOfficial
-
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/yudou66.txt
 
 https://raw.githubusercontent.com/hamedp-71/Sub_Checker_Creator/refs/heads/main/final.txt
 
@@ -282,8 +278,6 @@ https://raw.githubusercontent.com/mohamadfg-dev/telegram-v2ray-configs-collector
 https://raw.githubusercontent.com/mohamadfg-dev/telegram-v2ray-configs-collector/refs/heads/main/category/xhttp.txt
 
 https://shadowmere.xyz/api/b64sub [[SW?]]
-
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://openproxylist.com/v2ray/
 
 https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/sub/fragment
 
@@ -390,10 +384,6 @@ https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub4.txt
 https://raw.githubusercontent.com/aqayerez/MatnOfficial-VPN/refs/heads/main/MatnOfficial
 
 https://raw.githubusercontent.com/bamdad23/JavidnamanIran/refs/heads/main/WS%2BHysteria2 [[JN?]]
-
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/telegram/popular_channels_1 [[MS?]]
-
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/mshojaei77/v2rayAuto/refs/heads/main/telegram/popular_channels_2
 
 https://raw.githubusercontent.com/ndsphonemy/proxy-sub/refs/heads/main/speed.txt
 

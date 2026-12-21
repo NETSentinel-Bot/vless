@@ -578,8 +578,6 @@ https://raw.githubusercontent.com/DarknessShade/WoW/refs/heads/main/clash-wg.yml
 
 https://raw.githubusercontent.com/hamedp-71/Clash_New/refs/heads/main/hp.yaml
 
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://hamedp-71.github.io/clash_warp/
-
 <br/>
 
 [10i?]: https://github.com/10ium

@@ -37,8 +37,6 @@ https://etoneya.su/main.yaml
 
 https://proxypool.link/clash/proxies
 
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) http://66.42.50.118:12580/clash/proxies
-
 https://raw.githubusercontent.com/SnapdragonLee/SystemProxy/master/dist/clash_config_extra.yaml
 
 https://raw.githubusercontent.com/dalazhi/v2ray/refs/heads/main/data/mihomo-1.yaml
@@ -148,8 +146,6 @@ https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/refs/heads/main/Clash_Re
 https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/refs/heads/main/Clash_T%2CH
 
 https://raw.githubusercontent.com/darkvpnapp/CloudflarePlus/refs/heads/main/clash.yaml [[PI?]]
-
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://clash.221207.xyz/pubclashyaml
 
 https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
 
