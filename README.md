@@ -8,6 +8,10 @@
 
 ## تازه‌ها
 
+- ![22 Dec 2026](https://img.shields.io/badge/22_Dec_2026-966600?style=flat-square) ![NEW](https://img.shields.io/badge/NEW-C39026?style=flat-square)
+
+  لینک‌های ساب مرده از صفحه‌ها پاک‌سازی شدن؛ گزارش سلامت لینک‌ها در صفحه [Link Status](docs/link-status.md) به‌روز نگه داشته می‌شه.
+
 - ![18 Dec 2026](https://img.shields.io/badge/18_Dec_2026-966600?style=flat-square)
 
   مرتب‌سازی README انجام شد و هیچ لینکی حذف نشد؛ فقط هر بخش به صفحه خودش در پوشه `docs/` منتقل شد تا پیدا کردنش راحت‌تر بشه. از این به بعد لینک‌های تازه همین‌جا با تاریخ اعلام می‌شن.
