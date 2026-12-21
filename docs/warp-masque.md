@@ -1,7 +1,8 @@
 [← بازگشت به صفحه اصلی](../README.md)
 
+
 <!-- link-status:start -->
-![links](https://img.shields.io/badge/links-76%2F94-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-18_Dec_2026-966600?style=flat-square) [Link Status](link-status.md)
+![links](https://img.shields.io/badge/links-76%2F82-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-21_Dec_2026-966600?style=flat-square) [Link Status](link-status.md)
 <!-- link-status:end -->
 ## WIREGUARDS
 
@@ -69,7 +70,7 @@ https://raw.githubusercontent.com/valid7996/Gozargah/refs/heads/main/Gozargah_si
 
 https://raw.githubusercontent.com/liketolivefree/kobabi/main/singbox.json [[KB?]]
 
-https://igdux.top/~FREE2CONFIG,T,H [[FR?]]
+![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://igdux.top/~FREE2CONFIG,T,H [[FR?]]
 
 http://azadiazinjamigzare.github.io/SingBox [[AIM?]]
 

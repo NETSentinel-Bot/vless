@@ -1,7 +1,8 @@
 [← بازگشت به صفحه اصلی](../README.md)
 
+
 <!-- link-status:start -->
-![links](https://img.shields.io/badge/links-104%2F145-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-18_Dec_2026-966600?style=flat-square) [Link Status](link-status.md)
+![links](https://img.shields.io/badge/links-112%2F113-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-21_Dec_2026-966600?style=flat-square) [Link Status](link-status.md)
 <!-- link-status:end -->
 ## COUNTRIES
 
