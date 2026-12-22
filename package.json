@@ -11,7 +11,7 @@
     "eslint-plugin-yml": "^3.8.1",
     "globals": "^17.12.0",
     "jsonc-eslint-parser": "^3.3.0",
-    "prettier": "^3.9.6",
+    "prettier": "^3.10.3",
     "yaml-eslint-parser": "^2.1.0"
   },
   "engines": {
