@@ -1,11 +1,11 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use colored::*;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::OnceLock;
 use std::fs::{self, File};
 use std::io::{self, BufRead, BufReader, Write};
 use std::path::Path;
-use std::sync::{Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use chrono::{Duration as ChronoDuration, Utc};
 use chrono_tz::Asia::Tehran;
@@ -15,7 +15,6 @@ use serde::Serialize;
 use serde_json::Value;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
-use tokio::sync::Semaphore;
 use tokio_native_tls::TlsConnector as TokioTlsConnector;
 
 static API_INDEX_COUNTER: AtomicUsize = AtomicUsize::new(0);
@@ -26,7 +25,7 @@ static RISK_ALLORIGINS_SUCCESS: AtomicUsize = AtomicUsize::new(0);
 static RISK_THINGPROXY_SUCCESS: AtomicUsize = AtomicUsize::new(0);
 static RISK_JSONP_SUCCESS: AtomicUsize = AtomicUsize::new(0);
 static RISK_UNKNOWN_SOURCE_SUCCESS: AtomicUsize = AtomicUsize::new(0);
-static RISK_CONCURRENCY: Semaphore = Semaphore::const_new(6);
+static LAST_GOOD_RISK_HOST: AtomicUsize = AtomicUsize::new(usize::MAX);
 static RISK_FAILURES: AtomicUsize = AtomicUsize::new(0);
 
 const PRIMARY_WORKER_HOST: &str = "cf-connecting.pages.dev";
@@ -43,9 +42,11 @@ const ZIZIFN_JSON_FILE: &str = "sub/ProxyIP-for-zizifn.json";
 const DEFAULT_PROXY_FILE: &str = "edge/assets/REvil-proxies.csv";
 const NORTHERN_TERRITORY_ENV: &str = "NORTHERN_TERRITORY";
 
-const MAX_CONCURRENT_SCANS: usize = 100;
+const MAX_CONCURRENT_SCANS: usize = 300;
+const MAX_CONCURRENT_RISK: usize = 16;
 const TIMEOUT_SECONDS: u64 = 5;
-const RISK_TIMEOUT_SECONDS: u64 = 8;
+const RISK_ATTEMPT_TIMEOUT_SECONDS: u64 = 5;
+const RISK_BUDGET_SECONDS: u64 = 12;
 const TARGET_PROXY_PORT: u16 = 443;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
@@ -59,6 +60,16 @@ struct ProxyInfo {
     region: String,
     fraud_score: i64,
     risk: String,
+}
+
+#[derive(Debug, Clone)]
+struct ValidatedCandidate {
+    ip: String,
+    isp: String,
+    country_code: String,
+    city: String,
+    region: String,
+    source: &'static str,
 }
 
 #[derive(Debug, Serialize)]
@@ -130,39 +141,51 @@ async fn main() -> Result<()> {
     };
     println!("☁️ Own exit IP: {}\n", scanner_ip.yellow());
 
-    let validated_proxies = Arc::new(Mutex::new(BTreeMap::<String, Vec<ProxyInfo>>::new()));
     let total_candidates = proxy_candidates.len();
-    let live_count = Arc::new(AtomicUsize::new(0));
-    let failed_count = Arc::new(AtomicUsize::new(0));
 
     println!("::group::🌀 Live Scan Started");
 
-    let tasks = futures::stream::iter(proxy_candidates.into_iter().map(|(ip, port, isp_source)| {
-        let validated_proxies = Arc::clone(&validated_proxies);
-        let scanner_ip = scanner_ip.clone();
-        let live_count = Arc::clone(&live_count);
-        let failed_count = Arc::clone(&failed_count);
-        async move {
-            scan_candidate(
-                ip, port, isp_source, &validated_proxies, &scanner_ip,
-                &live_count, &failed_count
-            ).await;
-        }
-    }))
-    .buffer_unordered(MAX_CONCURRENT_SCANS)
-    .collect::<Vec<()>>();
-
-    tasks.await;
+    let scan_results: Vec<Option<ValidatedCandidate>> =
+        futures::stream::iter(proxy_candidates.into_iter().map(|(ip, port, isp_source)| {
+            let scanner_ip = scanner_ip.clone();
+            async move { scan_candidate(ip, port, isp_source, &scanner_ip).await }
+        }))
+        .buffer_unordered(MAX_CONCURRENT_SCANS)
+        .collect()
+        .await;
 
     println!("::endgroup::");
 
-    let locked_proxies = validated_proxies.lock().unwrap_or_else(|e| e.into_inner());
+    let validated: Vec<ValidatedCandidate> = scan_results.into_iter().flatten().collect();
+    let total_live = validated.len();
+    let total_failed = total_candidates - total_live;
+
+    println!(
+        "\n🌀 Scan phase done: {} alive, {} dead. Scoring risk now...\n",
+        total_live, total_failed
+    );
+    println!("::group::🎯 Risk Scoring Started");
+
+    let scored: Vec<ProxyInfo> =
+        futures::stream::iter(validated.into_iter().map(|candidate| async move {
+            score_candidate(candidate).await
+        }))
+        .buffer_unordered(MAX_CONCURRENT_RISK)
+        .collect()
+        .await;
+
+    println!("::endgroup::");
+
+    let mut locked_proxies: BTreeMap<String, Vec<ProxyInfo>> = BTreeMap::new();
+    for info in scored {
+        locked_proxies
+            .entry(info.country_code.clone())
+            .or_default()
+            .push(info);
+    }
 
     write_markdown_report(&locked_proxies, DEFAULT_OUTPUT_FILE)?;
     write_zizifn_json(&locked_proxies, ZIZIFN_JSON_FILE)?;
-
-    let total_live = live_count.load(Ordering::Relaxed);
-    let total_failed = failed_count.load(Ordering::Relaxed);
 
     println!("\n{}", "============================================".cyan().bold());
     println!("{}", "     🌌  SCAN WRAPPED - HERE'S THE LOWDOWN       ".cyan().bold());
@@ -239,172 +262,200 @@ async fn scan_candidate(
     ip: String,
     port: u16,
     isp_source: String,
-    validated_proxies: &Arc<Mutex<BTreeMap<String, Vec<ProxyInfo>>>>,
     scanner_ip: &str,
-    live_count: &Arc<AtomicUsize>,
-    failed_count: &Arc<AtomicUsize>,
-) {
-    
-    if let Ok((status, body)) = raw_socket_request(PRIMARY_WORKER_HOST, "/", &ip, port).await {
-        if status == 200 {
+) -> Option<ValidatedCandidate> {
+    match raw_socket_request(PRIMARY_WORKER_HOST, "/", &ip, port).await {
+        Ok((status, body)) if status == 200 => {
             if let Ok(json) = serde_json::from_str::<Value>(&body) {
-                let resolved_ip = json.get("ip")
+                let resolved_ip = json
+                    .get("ip")
                     .or_else(|| json.get("clientIp"))
                     .and_then(|v| v.as_str());
 
                 if let Some(out_ip) = resolved_ip {
                     if out_ip != scanner_ip && !out_ip.is_empty() {
-                        let isp = json.get("as_organization")
+                        let isp = json
+                            .get("as_organization")
                             .or_else(|| json.get("asOrganization"))
                             .and_then(|v| v.as_str())
                             .unwrap_or(&isp_source)
                             .to_string();
 
-                        let country = json.get("country")
+                        let country = json
+                            .get("country")
                             .and_then(|v| v.as_str())
                             .unwrap_or("XX")
                             .to_string();
 
-                        let city = json.get("city")
+                        let city = json
+                            .get("city")
                             .and_then(|v| v.as_str())
                             .unwrap_or("Unknown")
                             .to_string();
 
-                        let region = json.get("region")
+                        let region = json
+                            .get("region")
                             .and_then(|v| v.as_str())
                             .unwrap_or("Unknown")
                             .to_string();
 
-                        register_success(
-                            ip, isp, country, city, region,
-                            validated_proxies, live_count, "Worker"
-                        ).await;
-                        return;
+                        return Some(ValidatedCandidate {
+                            ip,
+                            isp,
+                            country_code: country,
+                            city,
+                            region,
+                            source: "Worker",
+                        });
                     }
                 }
             }
         }
+        // The endpoint itself never answered (connect failure or silence),
+        // so retrying the same ip:port against the trace target cannot help.
+        Err(RequestError::EndpointDead) => {
+            println!(
+                "  ❌ {:<7} | {:<15} | {}",
+                "DEAD".red().bold(),
+                ip,
+                "Endpoint unreachable".dimmed()
+            );
+            return None;
+        }
+        _ => {}
     }
 
     if let Ok((status, body)) = raw_socket_request(CF_TRACE_HOST, "/cdn-cgi/trace", &ip, port).await {
         if status == 200 {
             let (trace_ip, loc) = parse_trace_details(&body);
             if !trace_ip.is_empty() && trace_ip != scanner_ip {
-                register_success(
-                    ip, isp_source, loc, "Unknown".to_string(), "Unknown".to_string(),
-                    validated_proxies, live_count, "CF-Trace"
-                ).await;
-                return;
+                return Some(ValidatedCandidate {
+                    ip,
+                    isp: isp_source,
+                    country_code: loc,
+                    city: "Unknown".to_string(),
+                    region: "Unknown".to_string(),
+                    source: "CF-Trace",
+                });
             }
         }
     }
 
-    failed_count.fetch_add(1, Ordering::Relaxed);
-    println!("  ❌ {:<7} | {:<15} | {}", "DEAD".red().bold(), ip, "Failed verification".dimmed());
+    println!(
+        "  ❌ {:<7} | {:<15} | {}",
+        "DEAD".red().bold(),
+        ip,
+        "Failed verification".dimmed()
+    );
+    None
 }
 
-async fn register_success(
-    ip: String,
-    isp: String,
-    country_code: String,
-    city: String,
-    region: String,
-    validated_proxies: &Arc<Mutex<BTreeMap<String, Vec<ProxyInfo>>>>,
-    live_count: &Arc<AtomicUsize>,
-    source: &str,
-) {
-    let risk_result = fetch_risk_assessment_balanced(&ip).await;
+async fn score_candidate(candidate: ValidatedCandidate) -> ProxyInfo {
+    let risk_result = fetch_risk_assessment_balanced(&candidate.ip).await;
     let (fraud_score, risk) = risk_result
-      .map(|(score, risk)| (score, risk))
-      .unwrap_or((-1, "unknown".to_string()));
+        .map(|(score, risk)| (score, risk))
+        .unwrap_or((-1, "unknown".to_string()));
 
-    let country_clean = country_code.trim().to_uppercase();
-    let country_final = if country_clean.len() > 2 { country_clean[..2].to_string() } else { country_clean };
+    let country_clean = candidate.country_code.trim().to_uppercase();
+    let country_final = if country_clean.len() > 2 {
+        country_clean[..2].to_string()
+    } else {
+        country_clean
+    };
 
     let info = ProxyInfo {
-        ip: ip.clone(),
-        isp,
-        country_code: country_final.clone(),
-        city,
-        region,
+        ip: candidate.ip,
+        isp: candidate.isp,
+        country_code: country_final,
+        city: candidate.city,
+        region: candidate.region,
         fraud_score,
         risk,
     };
 
-    live_count.fetch_add(1, Ordering::Relaxed);
-
     let flag = generate_country_flag_emoji(&info.country_code);
     let score_display = if info.fraud_score >= 0 {
-    info.fraud_score.to_string()
+        info.fraud_score.to_string()
     } else {
         "N/A".to_string()
     };
-    
+
     println!(
         "  ✅ {:<7} | {:<15} | Score: {:<3} | Via: {:<8} | {} {}",
         "ALIVE".green().bold(),
-        ip.bold(),
+        info.ip.bold(),
         score_display,
-        source.magenta(),
+        candidate.source.magenta(),
         flag,
         info.country_code.cyan()
     );
 
-    let mut locked = validated_proxies.lock().unwrap_or_else(|e| e.into_inner());
-    locked.entry(info.country_code.clone()).or_default().push(info);
+    info
+}
+
+fn risk_client() -> Option<reqwest::Client> {
+    static CLIENT: OnceLock<Option<reqwest::Client>> = OnceLock::new();
+    CLIENT
+        .get_or_init(|| {
+            reqwest::Client::builder()
+                .timeout(Duration::from_secs(RISK_ATTEMPT_TIMEOUT_SECONDS))
+                .danger_accept_invalid_certs(true)
+                .build()
+                .ok()
+        })
+        .clone()
 }
 
 async fn fetch_risk_assessment_balanced(ip: &str) -> Option<(i64, String)> {
-    let _permit = match RISK_CONCURRENCY.acquire().await {
-        Ok(permit) => permit,
-        Err(_) => {
+    let client = match risk_client() {
+        Some(client) => client,
+        None => {
             RISK_FAILURES.fetch_add(1, Ordering::Relaxed);
             return None;
         }
     };
 
-    let client = match reqwest::Client::builder()
-        .timeout(Duration::from_secs(RISK_TIMEOUT_SECONDS))
-        .danger_accept_invalid_certs(true)
-        .build()
-    {
-        Ok(c) => c,
-        Err(_) => {
-            RISK_FAILURES.fetch_add(1, Ordering::Relaxed);
-            return None;
-        }
-    };
-
-    let start_idx = API_INDEX_COUNTER.fetch_add(1, Ordering::Relaxed);
     let total_apis = RISK_API_HOSTS.len();
+    let last_good = LAST_GOOD_RISK_HOST.load(Ordering::Relaxed);
+    let start_idx = if last_good < total_apis {
+        last_good
+    } else {
+        API_INDEX_COUNTER.fetch_add(1, Ordering::Relaxed) % total_apis
+    };
+    let deadline = Instant::now() + Duration::from_secs(RISK_BUDGET_SECONDS);
 
     for i in 0..total_apis {
-        let current_host = RISK_API_HOSTS[(start_idx + i) % total_apis];
+        let host_index = (start_idx + i) % total_apis;
+        let current_host = RISK_API_HOSTS[host_index];
         let url = format!("https://{}/api/{}", current_host, ip);
 
-        let response = match client
-            .get(&url)
-            .header(
-                "User-Agent",
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-            )
-            .header("Accept", "application/json")
-            .send()
-            .await
-        {
-            Ok(response) => response,
-            Err(_) => continue,
-        };
-
-        if !response.status().is_success() {
-            continue;
+        let remaining = deadline.saturating_duration_since(Instant::now());
+        if remaining.is_zero() {
+            break;
         }
 
-        let value = match response.json::<Value>().await {
-            Ok(value) => value,
-            Err(_) => continue,
+        let attempt = async {
+            let response = client
+                .get(&url)
+                .header(
+                    "User-Agent",
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+                )
+                .header("Accept", "application/json")
+                .send()
+                .await
+                .ok()?;
+            if !response.status().is_success() {
+                return None;
+            }
+            response.json::<Value>().await.ok()
         };
-        
+
+        let value = match tokio::time::timeout(remaining, attempt).await {
+            Ok(Some(value)) => value,
+            _ => continue,
+        };
+
         if value
             .get("error")
             .and_then(|e| e.as_bool())
@@ -418,18 +469,12 @@ async fn fetch_risk_assessment_balanced(ip: &str) -> Option<(i64, String)> {
             None => continue,
         };
 
-        let score = match info
-            .get("fraud_score")
-            .and_then(|v| v.as_i64())
-        {
+        let score = match info.get("fraud_score").and_then(|v| v.as_i64()) {
             Some(score) if (0..=100).contains(&score) => score,
             _ => continue,
         };
 
-        let risk = match info
-            .get("risk")
-            .and_then(|v| v.as_str())
-        {
+        let risk = match info.get("risk").and_then(|v| v.as_str()) {
             Some(risk) if !risk.is_empty() => risk.to_string(),
             _ => continue,
         };
@@ -462,6 +507,7 @@ async fn fetch_risk_assessment_balanced(ip: &str) -> Option<(i64, String)> {
             }
         }
 
+        LAST_GOOD_RISK_HOST.store(host_index, Ordering::Relaxed);
         return Some((score, risk));
     }
 
@@ -469,23 +515,60 @@ async fn fetch_risk_assessment_balanced(ip: &str) -> Option<(i64, String)> {
     None
 }
 
+#[derive(Debug, PartialEq, Eq)]
+enum RequestError {
+    /// The proxy endpoint itself never answered: connect failure or a
+    /// silent server. Retrying the same ip:port cannot help.
+    EndpointDead,
+    /// The endpoint answered but the target request failed, so a
+    /// fallback target is still worth trying.
+    TargetFailed,
+}
+
+fn tls_connector() -> std::result::Result<TokioTlsConnector, RequestError> {
+    static CONNECTOR: OnceLock<Option<TokioTlsConnector>> = OnceLock::new();
+    CONNECTOR
+        .get_or_init(|| {
+            NativeTlsConnector::builder()
+                .danger_accept_invalid_certs(true)
+                .build()
+                .ok()
+                .map(TokioTlsConnector::from)
+        })
+        .clone()
+        .ok_or(RequestError::TargetFailed)
+}
+
 async fn raw_socket_request(
     host: &str,
     path: &str,
     proxy_ip: &str,
     proxy_port: u16,
-) -> Result<(u16, String)> {
-    let timeout = Duration::from_secs(TIMEOUT_SECONDS);
+) -> std::result::Result<(u16, String), RequestError> {
+    let budget = Duration::from_secs(TIMEOUT_SECONDS);
+    let started = Instant::now();
 
-    tokio::time::timeout(timeout, async {
-        let stream = TcpStream::connect(format!("{}:{}", proxy_ip, proxy_port)).await?;
+    let stream = match tokio::time::timeout(
+        budget,
+        TcpStream::connect(format!("{}:{}", proxy_ip, proxy_port)),
+    )
+    .await
+    {
+        Ok(Ok(stream)) => stream,
+        _ => return Err(RequestError::EndpointDead),
+    };
 
-        let native_connector = NativeTlsConnector::builder()
-            .danger_accept_invalid_certs(true)
-            .build()?;
-        let tokio_connector = TokioTlsConnector::from(native_connector);
+    let remaining = budget.saturating_sub(started.elapsed());
+    if remaining.is_zero() {
+        return Err(RequestError::EndpointDead);
+    }
 
-        let mut tls_stream = tokio_connector.connect(host, stream).await?;
+    let connector = tls_connector()?;
+    let exchange = async {
+        let mut tls_stream = connector
+            .connect(host, stream)
+            .await
+            .map_err(|_| RequestError::TargetFailed)?;
 
         let request = format!(
             "GET {} HTTP/1.1\r\n\
@@ -496,7 +579,10 @@ async fn raw_socket_request(
             path, host
         );
 
-        tls_stream.write_all(request.as_bytes()).await?;
+        tls_stream
+            .write_all(request.as_bytes())
+            .await
+            .map_err(|_| RequestError::TargetFailed)?;
 
         let mut response_bytes = Vec::new();
         let mut buffer = [0u8; 4096];
@@ -524,10 +610,13 @@ async fn raw_socket_request(
             }
         }
 
-        Err("Malformed HTTP Response".into())
-    })
-    .await
-    .map_err(|_| Box::<dyn std::error::Error + Send + Sync>::from("Timeout"))?
+        Err(RequestError::TargetFailed)
+    };
+
+    match tokio::time::timeout(remaining, exchange).await {
+        Ok(result) => result,
+        Err(_) => Err(RequestError::EndpointDead),
+    }
 }
 
 fn parse_trace_details(text: &str) -> (String, String) {
@@ -937,5 +1026,48 @@ fn get_country_name(code: &str) -> String {
         "VN" => "Vietnam".to_string(),
         "ZA" => "South Africa".to_string(),
         _ => code.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tokio::net::TcpListener;
+
+    #[tokio::test]
+    async fn refused_connect_is_endpoint_dead() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        drop(listener);
+
+        let started = Instant::now();
+        let result = raw_socket_request("example.com", "/", "127.0.0.1", port).await;
+        assert_eq!(result.unwrap_err(), RequestError::EndpointDead);
+        assert!(started.elapsed() < Duration::from_secs(2));
+    }
+
+    #[tokio::test]
+    async fn silent_server_times_out_as_endpoint_dead() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        tokio::spawn(async move {
+            let _held = listener.accept().await;
+            tokio::time::sleep(Duration::from_secs(30)).await;
+        });
+
+        let started = Instant::now();
+        let result = raw_socket_request("example.com", "/", "127.0.0.1", port).await;
+        assert_eq!(result.unwrap_err(), RequestError::EndpointDead);
+        let elapsed = started.elapsed();
+        assert!(elapsed >= Duration::from_secs(TIMEOUT_SECONDS));
+        assert!(elapsed < Duration::from_secs(TIMEOUT_SECONDS + 2));
+    }
+
+    #[test]
+    fn shared_clients_build() {
+        assert!(risk_client().is_some());
+        assert!(risk_client().is_some());
+        assert!(tls_connector().is_ok());
+        assert!(tls_connector().is_ok());
     }
 }
