@@ -4,6 +4,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::OnceLock;
 use std::fs::{self, File};
 use std::io::{self, BufRead, BufReader, Write};
+use std::net::{IpAddr, SocketAddr};
 use std::path::Path;
 use std::time::{Duration, Instant};
 
@@ -11,7 +12,7 @@ use chrono::{Duration as ChronoDuration, Utc};
 use chrono_tz::Asia::Tehran;
 use futures::StreamExt;
 use native_tls::TlsConnector as NativeTlsConnector;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
@@ -27,6 +28,7 @@ static RISK_JSONP_SUCCESS: AtomicUsize = AtomicUsize::new(0);
 static RISK_UNKNOWN_SOURCE_SUCCESS: AtomicUsize = AtomicUsize::new(0);
 static LAST_GOOD_RISK_HOST: AtomicUsize = AtomicUsize::new(usize::MAX);
 static RISK_FAILURES: AtomicUsize = AtomicUsize::new(0);
+static RISK_CACHE_HITS: AtomicUsize = AtomicUsize::new(0);
 
 const PRIMARY_WORKER_HOST: &str = "cf-connecting.pages.dev";
 const CF_TRACE_HOST: &str = "1.1.1.1";
@@ -48,6 +50,8 @@ const TIMEOUT_SECONDS: u64 = 5;
 const RISK_ATTEMPT_TIMEOUT_SECONDS: u64 = 5;
 const RISK_BUDGET_SECONDS: u64 = 12;
 const TARGET_PROXY_PORT: u16 = 443;
+const MAX_RESPONSE_BYTES: usize = 64 * 1024;
+const RISK_CACHE_TTL_SECONDS: i64 = 7 * 24 * 60 * 60;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
@@ -60,6 +64,7 @@ struct ProxyInfo {
     region: String,
     fraud_score: i64,
     risk: String,
+    score_checked_at: i64,
 }
 
 #[derive(Debug, Clone)]
@@ -72,7 +77,7 @@ struct ValidatedCandidate {
     source: &'static str,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Deserialize)]
 struct ZizifnProxy {
     ip: String,
     port: u16,
@@ -82,14 +87,71 @@ struct ZizifnProxy {
     region: String,
     score: i64,
     risk: String,
+    #[serde(default)]
+    score_checked_at: i64,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Deserialize)]
 struct ZizifnDataset {
     updated_at: String,
     proxies: Vec<ZizifnProxy>,
+    #[serde(default)]
     providers: BTreeMap<String, Vec<String>>,
+    #[serde(default)]
     countries: BTreeMap<String, Vec<String>>,
+}
+
+#[derive(Debug, Clone)]
+struct CachedRisk {
+    score: i64,
+    risk: String,
+    checked_at: i64,
+}
+
+/// The previous run's zizifn JSON doubles as the risk cache: it is already
+/// committed every run, so no extra cache file or workflow change is needed.
+fn load_risk_cache() -> HashMap<String, CachedRisk> {
+    let mut cache = HashMap::new();
+    let Ok(text) = fs::read_to_string(ZIZIFN_JSON_FILE) else {
+        return cache;
+    };
+    let Ok(dataset) = serde_json::from_str::<ZizifnDataset>(&text) else {
+        return cache;
+    };
+    let dataset_ts = chrono::DateTime::parse_from_rfc3339(&dataset.updated_at)
+        .map(|dt| dt.timestamp())
+        .unwrap_or(0);
+    for proxy in dataset.proxies {
+        if proxy.score >= 0 {
+            let checked_at = if proxy.score_checked_at > 0 {
+                proxy.score_checked_at
+            } else {
+                dataset_ts
+            };
+            cache.insert(
+                proxy.ip,
+                CachedRisk {
+                    score: proxy.score,
+                    risk: proxy.risk,
+                    checked_at,
+                },
+            );
+        }
+    }
+    cache
+}
+
+fn cache_lookup<'a>(
+    cache: &'a HashMap<String, CachedRisk>,
+    ip: &str,
+    now: i64,
+) -> Option<&'a CachedRisk> {
+    let entry = cache.get(ip)?;
+    if entry.checked_at > 0 && now - entry.checked_at < RISK_CACHE_TTL_SECONDS {
+        Some(entry)
+    } else {
+        None
+    }
 }
 
 #[tokio::main]
@@ -97,8 +159,6 @@ async fn main() -> Result<()> {
     if let Some(parent) = Path::new(DEFAULT_OUTPUT_FILE).parent() {
         fs::create_dir_all(parent)?;
     }
-    File::create(DEFAULT_OUTPUT_FILE)?;
-
     let mut seen_ips: HashSet<String> = HashSet::new();
     let mut proxy_candidates: Vec<(String, u16, String)> = Vec::new();
 
@@ -164,11 +224,18 @@ async fn main() -> Result<()> {
         "\n🌀 Scan phase done: {} alive, {} dead. Scoring risk now...\n",
         total_live, total_failed
     );
+    let risk_cache = load_risk_cache();
+    println!(
+        "💾 Risk cache loaded: {} entries (TTL {} days)",
+        risk_cache.len(),
+        RISK_CACHE_TTL_SECONDS / 86400
+    );
     println!("::group::🎯 Risk Scoring Started");
 
     let scored: Vec<ProxyInfo> =
-        futures::stream::iter(validated.into_iter().map(|candidate| async move {
-            score_candidate(candidate).await
+        futures::stream::iter(validated.into_iter().map(|candidate| {
+            let risk_cache = &risk_cache;
+            async move { score_candidate(candidate, risk_cache).await }
         }))
         .buffer_unordered(MAX_CONCURRENT_RISK)
         .collect()
@@ -194,6 +261,10 @@ async fn main() -> Result<()> {
     println!("  🟢 Alive & kicking    : {}", total_live.to_string().green().bold());
     println!("  🔴 Dead / timed out   : {}", total_failed.to_string().red());
     println!("  🌏 Countries covered  : {}", locked_proxies.len().to_string().yellow().bold());
+    println!(
+        "  💾 Risk cache hits    : {}",
+        RISK_CACHE_HITS.load(Ordering::Relaxed).to_string().cyan()
+    );
     println!("\n{}", "--------------------------------------------".dimmed());
     println!("{}", "  🪩 Active proxies per country:".bold());
     
@@ -258,6 +329,47 @@ async fn main() -> Result<()> {
       Ok(())
 }
 
+fn sanitize_country(code: &str) -> String {
+    let cleaned: String = code
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .take(2)
+        .collect::<String>()
+        .to_uppercase();
+    if cleaned.len() == 2 {
+        cleaned
+    } else {
+        "XX".to_string()
+    }
+}
+
+fn is_public_ip(text: &str) -> bool {
+    match text.parse::<IpAddr>() {
+        Ok(IpAddr::V4(ip)) => {
+            let octets = ip.octets();
+            !ip.is_private()
+                && !ip.is_loopback()
+                && !ip.is_link_local()
+                && !ip.is_unspecified()
+                && !ip.is_broadcast()
+                && !ip.is_documentation()
+                && !(octets[0] == 100 && (64..128).contains(&octets[1]))
+        }
+        Ok(IpAddr::V6(ip)) => {
+            let segments = ip.segments();
+            !ip.is_loopback()
+                && !ip.is_unspecified()
+                && (segments[0] & 0xfe00) != 0xfc00
+                && (segments[0] & 0xffc0) != 0xfe80
+        }
+        Err(_) => false,
+    }
+}
+
+fn valid_out_ip(out_ip: &str, scanner_ip: &str) -> bool {
+    is_public_ip(out_ip) && out_ip != scanner_ip
+}
+
 async fn scan_candidate(
     ip: String,
     port: u16,
@@ -273,7 +385,7 @@ async fn scan_candidate(
                     .and_then(|v| v.as_str());
 
                 if let Some(out_ip) = resolved_ip {
-                    if out_ip != scanner_ip && !out_ip.is_empty() {
+                    if valid_out_ip(out_ip, scanner_ip) {
                         let isp = json
                             .get("as_organization")
                             .or_else(|| json.get("asOrganization"))
@@ -328,7 +440,7 @@ async fn scan_candidate(
     if let Ok((status, body)) = raw_socket_request(CF_TRACE_HOST, "/cdn-cgi/trace", &ip, port).await {
         if status == 200 {
             let (trace_ip, loc) = parse_trace_details(&body);
-            if !trace_ip.is_empty() && trace_ip != scanner_ip {
+            if valid_out_ip(&trace_ip, scanner_ip) {
                 return Some(ValidatedCandidate {
                     ip,
                     isp: isp_source,
@@ -350,18 +462,23 @@ async fn scan_candidate(
     None
 }
 
-async fn score_candidate(candidate: ValidatedCandidate) -> ProxyInfo {
-    let risk_result = fetch_risk_assessment_balanced(&candidate.ip).await;
-    let (fraud_score, risk) = risk_result
-        .map(|(score, risk)| (score, risk))
-        .unwrap_or((-1, "unknown".to_string()));
+async fn score_candidate(
+    candidate: ValidatedCandidate,
+    risk_cache: &HashMap<String, CachedRisk>,
+) -> ProxyInfo {
+    let now = Utc::now().timestamp();
+    let (fraud_score, risk, score_checked_at) =
+        if let Some(cached) = cache_lookup(risk_cache, &candidate.ip, now) {
+            RISK_CACHE_HITS.fetch_add(1, Ordering::Relaxed);
+            (cached.score, cached.risk.clone(), cached.checked_at)
+        } else {
+            match fetch_risk_assessment_balanced(&candidate.ip).await {
+                Some((score, risk)) => (score, risk, now),
+                None => (-1, "unknown".to_string(), 0),
+            }
+        };
 
-    let country_clean = candidate.country_code.trim().to_uppercase();
-    let country_final = if country_clean.len() > 2 {
-        country_clean[..2].to_string()
-    } else {
-        country_clean
-    };
+    let country_final = sanitize_country(&candidate.country_code);
 
     let info = ProxyInfo {
         ip: candidate.ip,
@@ -371,6 +488,7 @@ async fn score_candidate(candidate: ValidatedCandidate) -> ProxyInfo {
         region: candidate.region,
         fraud_score,
         risk,
+        score_checked_at,
     };
 
     let flag = generate_country_flag_emoji(&info.country_code);
@@ -406,6 +524,28 @@ fn risk_client() -> Option<reqwest::Client> {
         .clone()
 }
 
+fn risk_api_hosts() -> &'static Vec<String> {
+    static HOSTS: OnceLock<Vec<String>> = OnceLock::new();
+    HOSTS.get_or_init(|| {
+        let mut hosts: Vec<String> = RISK_API_HOSTS.iter().map(|h| h.to_string()).collect();
+        if let Ok(raw) = std::env::var("RISK_API_HOST") {
+            let host = raw
+                .trim()
+                .trim_start_matches("https://")
+                .trim_start_matches("http://")
+                .trim_end_matches('/')
+                .to_string();
+            if !host.is_empty()
+                && !host.contains(char::is_whitespace)
+                && !hosts.contains(&host)
+            {
+                hosts.insert(0, host);
+            }
+        }
+        hosts
+    })
+}
+
 async fn fetch_risk_assessment_balanced(ip: &str) -> Option<(i64, String)> {
     let client = match risk_client() {
         Some(client) => client,
@@ -415,7 +555,8 @@ async fn fetch_risk_assessment_balanced(ip: &str) -> Option<(i64, String)> {
         }
     };
 
-    let total_apis = RISK_API_HOSTS.len();
+    let hosts = risk_api_hosts();
+    let total_apis = hosts.len();
     let last_good = LAST_GOOD_RISK_HOST.load(Ordering::Relaxed);
     let start_idx = if last_good < total_apis {
         last_good
@@ -426,7 +567,7 @@ async fn fetch_risk_assessment_balanced(ip: &str) -> Option<(i64, String)> {
 
     for i in 0..total_apis {
         let host_index = (start_idx + i) % total_apis;
-        let current_host = RISK_API_HOSTS[host_index];
+        let current_host = &hosts[host_index];
         let url = format!("https://{}/api/{}", current_host, ip);
 
         let remaining = deadline.saturating_duration_since(Instant::now());
@@ -548,10 +689,11 @@ async fn raw_socket_request(
     let budget = Duration::from_secs(TIMEOUT_SECONDS);
     let started = Instant::now();
 
-    let stream = match tokio::time::timeout(
-        budget,
-        TcpStream::connect(format!("{}:{}", proxy_ip, proxy_port)),
-    )
+    let connect_addr = proxy_ip
+        .parse::<IpAddr>()
+        .map(|ip| SocketAddr::new(ip, proxy_port).to_string())
+        .unwrap_or_else(|_| format!("{}:{}", proxy_ip, proxy_port));
+    let stream = match tokio::time::timeout(budget, TcpStream::connect(connect_addr))
     .await
     {
         Ok(Ok(stream)) => stream,
@@ -588,9 +730,15 @@ async fn raw_socket_request(
         let mut buffer = [0u8; 4096];
 
         loop {
+            if response_bytes.len() >= MAX_RESPONSE_BYTES {
+                break;
+            }
             match tls_stream.read(&mut buffer).await {
                 Ok(0) => break,
-                Ok(n) => response_bytes.extend_from_slice(&buffer[..n]),
+                Ok(n) => {
+                    let room = MAX_RESPONSE_BYTES - response_bytes.len();
+                    response_bytes.extend_from_slice(&buffer[..n.min(room)]);
+                }
                 Err(_) => break,
             }
         }
@@ -604,7 +752,15 @@ async fn raw_socket_request(
                 let parts: Vec<&str> = first_line.split_whitespace().collect();
                 if parts.len() >= 2 {
                     if let Ok(code) = parts[1].parse::<u16>() {
-                        return Ok((code, body_part.to_string()));
+                        let body = if header_part
+                            .to_lowercase()
+                            .contains("transfer-encoding: chunked")
+                        {
+                            decode_chunked(body_part)
+                        } else {
+                            body_part.to_string()
+                        };
+                        return Ok((code, body));
                     }
                 }
             }
@@ -617,6 +773,36 @@ async fn raw_socket_request(
         Ok(result) => result,
         Err(_) => Err(RequestError::EndpointDead),
     }
+}
+
+fn decode_chunked(body: &str) -> String {
+    let bytes = body.as_bytes();
+    let mut out: Vec<u8> = Vec::new();
+    let mut pos = 0;
+    while pos < bytes.len() {
+        let Some(line_end) = find_subslice(&bytes[pos..], b"\r\n") else {
+            break;
+        };
+        let size_text = String::from_utf8_lossy(&bytes[pos..pos + line_end]);
+        let size_hex = size_text.split(';').next().unwrap_or("").trim();
+        let Ok(size) = usize::from_str_radix(size_hex, 16) else {
+            break;
+        };
+        pos += line_end + 2;
+        if size == 0 {
+            break;
+        }
+        let end = (pos + size).min(bytes.len());
+        out.extend_from_slice(&bytes[pos..end]);
+        pos = end + 2; // skip trailing CRLF after the chunk
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
+
+fn find_subslice(haystack: &[u8], needle: &[u8]) -> Option<usize> {
+    haystack
+        .windows(needle.len())
+        .position(|window| window == needle)
 }
 
 fn parse_trace_details(text: &str) -> (String, String) {
@@ -640,13 +826,20 @@ async fn get_scanner_ip() -> Result<String> {
     if let Ok(resp) = client.get(format!("https://{}", PRIMARY_WORKER_HOST)).send().await {
         if let Ok(json) = resp.json::<Value>().await {
             if let Some(ip) = json.get("ip").or_else(|| json.get("clientIp")).and_then(|v| v.as_str()) {
-                return Ok(ip.to_string());
+                if is_public_ip(ip) {
+                    return Ok(ip.to_string());
+                }
             }
         }
     }
 
     let resp = client.get("https://checkip.amazonaws.com").send().await?.text().await?;
-    Ok(resp.trim().to_string())
+    let ip = resp.trim().to_string();
+    if is_public_ip(&ip) {
+        Ok(ip)
+    } else {
+        Err("scanner ip lookup returned a non-public address".into())
+    }
 }
 
 fn read_proxy_file(file_path: &str) -> io::Result<Vec<(String, u16, String)>> {
@@ -662,6 +855,9 @@ fn read_proxy_file(file_path: &str) -> io::Result<Vec<(String, u16, String)>> {
         }
         let parts: Vec<&str> = trimmed.split(',').collect();
         let ip = parts[0].trim().to_string();
+        if ip.parse::<IpAddr>().is_err() {
+            continue;
+        }
         let port: u16 = if parts.len() > 1 {
             parts[1].trim().parse().unwrap_or(443)
         } else {
@@ -695,8 +891,28 @@ fn risk_color_hex(score: i64) -> String {
 }
 
 fn risk_badge_html(score: i64) -> String {
+    if score < 0 {
+        return "<img src=\"https://img.shields.io/badge/-N%2FA-808080\" />".to_string();
+    }
     let color = risk_color_hex(score);
     format!("<img src=\"https://img.shields.io/badge/-{}-{}\" />", score, color)
+}
+
+fn escape_md_cell(text: &str) -> String {
+    text.replace('\r', " ")
+        .replace('\n', " ")
+        .replace('|', "\\|")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+}
+
+fn atomic_write(path: &str, contents: &[u8]) -> io::Result<()> {
+    if let Some(parent) = Path::new(path).parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let tmp_path = format!("{}.tmp", path);
+    fs::write(&tmp_path, contents)?;
+    fs::rename(&tmp_path, path)
 }
 
 fn write_zizifn_json(
@@ -723,6 +939,7 @@ fn write_zizifn_json(
                 region: info.region.clone(),
                 score: info.fraud_score,
                 risk: info.risk.clone(),
+                score_checked_at: info.score_checked_at,
             });
 
             countries
@@ -764,11 +981,7 @@ fn write_zizifn_json(
 
     let json = serde_json::to_string_pretty(&dataset)?;
 
-    if let Some(parent) = Path::new(output_file).parent() {
-        fs::create_dir_all(parent)?;
-    }
-
-    fs::write(output_file, json)?;
+    atomic_write(output_file, json.as_bytes())?;
 
     println!("💠 Zizifn JSON refreshed at {}", output_file);
 
@@ -776,14 +989,23 @@ fn write_zizifn_json(
 }
 
 fn write_markdown_report(proxies_by_country: &BTreeMap<String, Vec<ProxyInfo>>, output_file: &str) -> io::Result<()> {
-    let mut file = File::create(output_file)?;
+    let mut file: Vec<u8> = Vec::new();
 
     let total_active = proxies_by_country.values().map(|v| v.len()).sum::<usize>();
     let total_countries = proxies_by_country.len();
 
     let now = Utc::now();
     let tehran_now = now.with_timezone(&Tehran);
-    let tehran_next = tehran_now + ChronoDuration::days(1);
+    let today_run = chrono::DateTime::<Utc>::from_naive_utc_and_offset(
+        now.date_naive().and_hms_opt(5, 0, 0).unwrap(),
+        Utc,
+    );
+    let next_run = if today_run > now {
+        today_run
+    } else {
+        today_run + ChronoDuration::days(1)
+    };
+    let tehran_next = next_run.with_timezone(&Tehran);
     let last_updated_str = tehran_now.format("%a, %d %b %Y %H:%M").to_string();
     let next_update_str = tehran_next.format("%a, %d %b %Y %H:%M").to_string();
 
@@ -870,11 +1092,11 @@ fn write_markdown_report(proxies_by_country: &BTreeMap<String, Vec<ProxyInfo>>, 
                 writeln!(file, "|   IP   |   ISP    |   Location   |  Risk Score  |")?;
                 writeln!(file, "|:-------|:---------|:------------:|:------------:|")?;
                 let mut sorted = list.clone();
-                sorted.sort_by_key(|info| info.fraud_score);
+                sorted.sort_by_key(|info| (info.fraud_score < 0, info.fraud_score));
                 for info in sorted.iter() {
-                    let location = format!("{}, {}", info.region, info.city);
+                    let location = format!("{}, {}", escape_md_cell(&info.region), escape_md_cell(&info.city));
                     let badge = risk_badge_html(info.fraud_score);
-                    writeln!(file, "| <pre><code>{}</code></pre> | {} | {} | {} |", info.ip, info.isp, location, badge)?;
+                    writeln!(file, "| <pre><code>{}</code></pre> | {} | {} | {} |", info.ip, escape_md_cell(&info.isp), location, badge)?;
                 }
                 writeln!(file, "\n</details>\n\n---\n")?;
             }
@@ -883,7 +1105,7 @@ fn write_markdown_report(proxies_by_country: &BTreeMap<String, Vec<ProxyInfo>>, 
 
     for (country_code, proxies) in proxies_by_country.iter() {
         let mut sorted_proxies = proxies.clone();
-        sorted_proxies.sort_by_key(|info| info.fraud_score);
+        sorted_proxies.sort_by_key(|info| (info.fraud_score < 0, info.fraud_score));
         let flag = generate_country_flag_emoji(country_code);
         let name = get_country_name(country_code);
 
@@ -894,9 +1116,9 @@ fn write_markdown_report(proxies_by_country: &BTreeMap<String, Vec<ProxyInfo>>, 
         writeln!(file, "|:-------|:--------|:------------:|:------------:|")?;
 
         for info in sorted_proxies.iter() {
-            let location = format!("{}, {}", info.region, info.city);
+            let location = format!("{}, {}", escape_md_cell(&info.region), escape_md_cell(&info.city));
             let badge = risk_badge_html(info.fraud_score);
-            writeln!(file, "| <pre><code>{}</code></pre> | {} | {} | {} |", info.ip, info.isp, location, badge)?;
+            writeln!(file, "| <pre><code>{}</code></pre> | {} | {} | {} |", info.ip, escape_md_cell(&info.isp), location, badge)?;
         }
         writeln!(file, "\n</details>\n\n---\n")?;
     }
@@ -916,6 +1138,7 @@ if !proxies_by_country.is_empty() {
 "##
     )?;
 }
+    atomic_write(output_file, &file)?;
     println!("💠 Markdown report refreshed at {}", output_file);
     Ok(())
 }
@@ -1025,6 +1248,46 @@ fn get_country_name(code: &str) -> String {
         "UZ" => "Uzbekistan".to_string(),
         "VN" => "Vietnam".to_string(),
         "ZA" => "South Africa".to_string(),
+        "AD" => "Andorra".to_string(),
+        "AF" => "Afghanistan".to_string(),
+        "BA" => "Bosnia and Herzegovina".to_string(),
+        "BD" => "Bangladesh".to_string(),
+        "BH" => "Bahrain".to_string(),
+        "BO" => "Bolivia".to_string(),
+        "BY" => "Belarus".to_string(),
+        "CR" => "Costa Rica".to_string(),
+        "DO" => "Dominican Republic".to_string(),
+        "DZ" => "Algeria".to_string(),
+        "EC" => "Ecuador".to_string(),
+        "GH" => "Ghana".to_string(),
+        "GT" => "Guatemala".to_string(),
+        "HR" => "Croatia".to_string(),
+        "IQ" => "Iraq".to_string(),
+        "IS" => "Iceland".to_string(),
+        "JO" => "Jordan".to_string(),
+        "KE" => "Kenya".to_string(),
+        "KG" => "Kyrgyzstan".to_string(),
+        "KH" => "Cambodia".to_string(),
+        "KW" => "Kuwait".to_string(),
+        "LB" => "Lebanon".to_string(),
+        "LK" => "Sri Lanka".to_string(),
+        "MA" => "Morocco".to_string(),
+        "MM" => "Myanmar".to_string(),
+        "MN" => "Mongolia".to_string(),
+        "NG" => "Nigeria".to_string(),
+        "NP" => "Nepal".to_string(),
+        "OM" => "Oman".to_string(),
+        "PA" => "Panama".to_string(),
+        "PE" => "Peru".to_string(),
+        "PK" => "Pakistan".to_string(),
+        "PS" => "Palestine".to_string(),
+        "PY" => "Paraguay".to_string(),
+        "SY" => "Syria".to_string(),
+        "TJ" => "Tajikistan".to_string(),
+        "TN" => "Tunisia".to_string(),
+        "UY" => "Uruguay".to_string(),
+        "VE" => "Venezuela".to_string(),
+        "XK" => "Kosovo".to_string(),
         _ => code.to_string(),
     }
 }
@@ -1061,6 +1324,68 @@ mod tests {
         let elapsed = started.elapsed();
         assert!(elapsed >= Duration::from_secs(TIMEOUT_SECONDS));
         assert!(elapsed < Duration::from_secs(TIMEOUT_SECONDS + 2));
+    }
+
+    #[test]
+    fn sanitize_country_never_panics_on_multibyte() {
+        assert_eq!(sanitize_country("de"), "DE");
+        assert_eq!(sanitize_country("DEU"), "DE");
+        assert_eq!(sanitize_country("ééé"), "XX");
+        assert_eq!(sanitize_country(""), "XX");
+        assert_eq!(sanitize_country("T1"), "T1");
+    }
+
+    #[test]
+    fn public_ip_validation() {
+        assert!(is_public_ip("1.1.1.1"));
+        assert!(!is_public_ip("192.168.1.1"));
+        assert!(!is_public_ip("100.64.0.1"));
+        assert!(!is_public_ip("0.0.0.0"));
+        assert!(!is_public_ip("not-an-ip"));
+        assert!(valid_out_ip("8.8.8.8", "1.2.3.4"));
+        assert!(!valid_out_ip("1.2.3.4", "1.2.3.4"));
+    }
+
+    #[test]
+    fn chunked_body_decodes() {
+        assert_eq!(decode_chunked("4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"), "Wikipedia");
+        assert_eq!(decode_chunked("garbage"), "");
+    }
+
+    #[test]
+    fn markdown_cells_are_escaped() {
+        assert_eq!(escape_md_cell("a|b\n<script>"), "a\\|b &lt;script&gt;");
+    }
+
+    #[test]
+    fn unknown_score_badge_is_na() {
+        assert!(risk_badge_html(-1).contains("N%2FA"));
+        assert!(risk_badge_html(42).contains("-42-"));
+    }
+
+    #[test]
+    fn risk_cache_respects_ttl() {
+        let mut cache = HashMap::new();
+        cache.insert(
+            "1.1.1.1".to_string(),
+            CachedRisk { score: 10, risk: "low".to_string(), checked_at: 1_000_000 },
+        );
+        assert!(cache_lookup(&cache, "1.1.1.1", 1_000_000 + 3600).is_some());
+        assert!(cache_lookup(&cache, "1.1.1.1", 1_000_000 + RISK_CACHE_TTL_SECONDS).is_none());
+        assert!(cache_lookup(&cache, "8.8.8.8", 1_000_000).is_none());
+    }
+
+    #[test]
+    fn atomic_write_replaces_file() {
+        let dir = std::env::temp_dir().join("rscanner-atomic-test");
+        let _ = fs::remove_dir_all(&dir);
+        let path = dir.join("out.txt");
+        let path_str = path.to_str().unwrap();
+        atomic_write(path_str, b"first").unwrap();
+        atomic_write(path_str, b"second").unwrap();
+        assert_eq!(fs::read_to_string(&path).unwrap(), "second");
+        assert!(!dir.join("out.txt.tmp").exists());
+        let _ = fs::remove_dir_all(&dir);
     }
 
     #[test]
