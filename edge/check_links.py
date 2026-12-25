@@ -271,6 +271,24 @@ def main():
         "> سالم بودن لینک از سمت سرور گیت‌هاب یعنی فایلش وجود داره،",
         "> نه لزوماً اینکه داخل ایران هم کار می‌کنه.",
         "",
+        "## معنی وضعیت‌ها",
+        "",
+        "- ![200](https://img.shields.io/badge/200-2ea44f?style=flat-square)"
+        " لینک سالمه، استفاده کن",
+        "- ![404](https://img.shields.io/badge/404-c0392b?style=flat-square)"
+        " و ![410](https://img.shields.io/badge/410-c0392b?style=flat-square)"
+        " فایل حذف شده؛ لینک مرده‌ست<br>از یه لینک دیگه استفاده کن",
+        "- ![403](https://img.shields.io/badge/403-966600?style=flat-square)"
+        " و ![429](https://img.shields.io/badge/429-966600?style=flat-square)"
+        " و ![500](https://img.shields.io/badge/500-966600?style=flat-square)"
+        " خطای موقت سروره<br>بعداً دوباره امتحان کن",
+        "- ![timeout](https://img.shields.io/badge/timeout-966600?style=flat-square)"
+        " سرور جواب نداد؛ ممکنه موقت باشه",
+        "- ![empty](https://img.shields.io/badge/empty-966600?style=flat-square)"
+        " فایل هست ولی خالیه",
+        "- ![stale](https://img.shields.io/badge/stale-966600?style=flat-square)"
+        " کار می‌کنه ولی منبعش مدت‌هاست<br>به‌روز نشده، شاید قدیمی باشه",
+        "",
         "| **وضعیت** | **تعداد** |",
         "| ------ | ------ |",
     ]
