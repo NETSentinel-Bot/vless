@@ -1,11 +1,6 @@
-[← بازگشت به صفحه اصلی](../README.md)
-
-
 <!-- link-status:start -->
-![links](https://img.shields.io/badge/links-109%2F113-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-01_Jan_2027-966600?style=flat-square) [Link Status](link-status.md)
+[![Home](https://img.shields.io/badge/%E2%86%90_Home-C39026?style=flat-square)](../README.md) ![links](https://img.shields.io/badge/links-109%2F113-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-01_Jan_2027-966600?style=flat-square) [![Link Status](https://img.shields.io/badge/Link_Status-View-C39026?style=flat-square)](link-status.md)
 <!-- link-status:end -->
-
-
 
 ## COUNTRIES
 

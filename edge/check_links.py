@@ -197,15 +197,25 @@ def main():
         file_urls = [u for u in urls if name in url_files[u]]
         alive = sum(1 for u in file_urls
                     if results[u]["category"] in ("ok", "stale"))
+        # one unified header row: clickable badges in bright gold
+        # (C39026), info badges in dark gold (966600)
         summary = (
             f"{SUMMARY_START}\n"
+            f"[![Home]({badge('%E2%86%90_Home', 'C39026')})](../README.md) "
             f"![links]({badge(f'links-{alive}%2F{len(file_urls)}', '966600')}) "
             f"![checked]({badge('checked-' + TODAY.replace(' ', '_'), '966600')}) "
-            f"[Link Status](link-status.md)\n"
+            f"[![Link Status]({badge('Link_Status-View', 'C39026')})]"
+            f"(link-status.md)\n"
             f"{SUMMARY_END}\n"
         )
-        text = re.sub(re.escape(SUMMARY_START) + r".*?" + re.escape(SUMMARY_END) + r"\n?",
-                      "", text, flags=re.S)
+        # drop the old block with its surrounding blank lines so weekly
+        # runs stay idempotent, plus the legacy text nav line the Home
+        # badge replaces
+        text = re.sub(r"\n*" + re.escape(SUMMARY_START) + r".*?"
+                      + re.escape(SUMMARY_END) + r"\n*",
+                      "\n", text, flags=re.S)
+        text = re.sub(r"^\[← بازگشت به صفحه اصلی\]\(\.\./README\.md\)\n+",
+                      "", text, flags=re.M)
         text = DEAD_BADGE_RE.sub("", text)
 
         # reference labels whose target is dead (e.g. country tables)
@@ -238,10 +248,8 @@ def main():
             out_lines.append(line)
         text = "\n".join(out_lines) + "\n"
 
-        # summary goes right after the back-to-README nav line
-        lines = text.splitlines(keepends=True)
-        insert_at = 2 if len(lines) > 2 and "README" in lines[0] else 0
-        lines.insert(insert_at, "\n" + summary)
+        # header block goes at the very top, one blank line after it
+        text = summary + "\n" + text.lstrip("\n")
         (ROOT / name).write_text("".join(lines), encoding="utf-8")
 
     # --- full report ------------------------------------------------------
