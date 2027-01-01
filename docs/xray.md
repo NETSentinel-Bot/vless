@@ -2,8 +2,9 @@
 
 
 <!-- link-status:start -->
-![links](https://img.shields.io/badge/links-201%2F212-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-28_Dec_2026-966600?style=flat-square) [Link Status](link-status.md)
+![links](https://img.shields.io/badge/links-205%2F212-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-01_Jan_2027-966600?style=flat-square) [Link Status](link-status.md)
 <!-- link-status:end -->
+
 
 
 ## XRAY
@@ -266,9 +267,9 @@ https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/sub/sp
 
 https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/refs/heads/main/Best-Results/proxies.txt [[F0?]]
 
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-protocol/vless.txt
+https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-protocol/vless.txt
 
-![404](https://img.shields.io/badge/404-c0392b?style=flat-square) https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-protocol/shadowsocks.txt
+https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-protocol/shadowsocks.txt
 
 https://raw.githubusercontent.com/Surfboardv2ray/TGParse/main/splitted/mixed [[SB?]]
 

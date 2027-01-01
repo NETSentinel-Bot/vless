@@ -2,8 +2,9 @@
 
 
 <!-- link-status:start -->
-![links](https://img.shields.io/badge/links-109%2F113-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-28_Dec_2026-966600?style=flat-square) [Link Status](link-status.md)
+![links](https://img.shields.io/badge/links-109%2F113-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-01_Jan_2027-966600?style=flat-square) [Link Status](link-status.md)
 <!-- link-status:end -->
+
 
 
 ## COUNTRIES
@@ -87,10 +88,10 @@
 | <img src="https://flagcdn.com/w20/af.png" width="20" alt="Afghanistan flag"> Afghanistan                       | 8            | —                       |
 | <img src="https://flagcdn.com/w20/ar.png" width="20" alt="Argentina flag"> Argentina                           | 7            | —                           |
 | <img src="https://flagcdn.com/w20/am.png" width="20" alt="Armenia flag"> Armenia                               | 119          | —                               |
-| <img src="https://flagcdn.com/w20/au.png" width="20" alt="Australia flag"> Australia                           | 94           | [`Australia.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Australia.txt)                           |
+| <img src="https://flagcdn.com/w20/au.png" width="20" alt="Australia flag"> Australia                           | 94           | ![404](https://img.shields.io/badge/404-c0392b?style=flat-square) [`Australia.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Australia.txt)                           |
 | <img src="https://flagcdn.com/w20/at.png" width="20" alt="Austria flag"> Austria                               | 114          | [`Austria.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Austria.txt)                               |
 | <img src="https://flagcdn.com/w20/bh.png" width="20" alt="Bahrain flag"> Bahrain                               | 3            | —                               |
-| <img src="https://flagcdn.com/w20/by.png" width="20" alt="Belarus flag"> Belarus                               | 2            | ![404](https://img.shields.io/badge/404-c0392b?style=flat-square) [`Belarus.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Belarus.txt)                               |
+| <img src="https://flagcdn.com/w20/by.png" width="20" alt="Belarus flag"> Belarus                               | 2            | [`Belarus.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Belarus.txt)                               |
 | <img src="https://flagcdn.com/w20/be.png" width="20" alt="Belgium flag"> Belgium                               | 16           | [`Belgium.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Belgium.txt)                               |
 | <img src="https://flagcdn.com/w20/bz.png" width="20" alt="Belize flag"> Belize                                 | 4            | —                                 |
 | <img src="https://flagcdn.com/w20/bo.png" width="20" alt="Bolivia flag"> Bolivia                               | 3            | —                               |
@@ -145,7 +146,7 @@
 | <img src="https://flagcdn.com/w20/pe.png" width="20" alt="Peru flag"> Peru                                     | 5            | —                                     |
 | <img src="https://flagcdn.com/w20/ph.png" width="20" alt="Philippines flag"> Philippines                       | 58           | —                       |
 | <img src="https://flagcdn.com/w20/pl.png" width="20" alt="Poland flag"> Poland                                 | 75           | [`Poland.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Poland.txt)                                 |
-| <img src="https://flagcdn.com/w20/pt.png" width="20" alt="Portugal flag"> Portugal                             | 11           | [`Portugal.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Portugal.txt)                             |
+| <img src="https://flagcdn.com/w20/pt.png" width="20" alt="Portugal flag"> Portugal                             | 11           | ![404](https://img.shields.io/badge/404-c0392b?style=flat-square) [`Portugal.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Portugal.txt)                             |
 | <img src="https://flagcdn.com/w20/ro.png" width="20" alt="Romania flag"> Romania                               | 359          | [`Romania.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Romania.txt)                               |
 | <img src="https://flagcdn.com/w20/ru.png" width="20" alt="Russia flag"> Russia                                 | 682          | [`Russia.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Russia.txt)                                 |
 | <img src="https://flagcdn.com/w20/ws.png" width="20" alt="Samoa flag"> Samoa                                   | 81           | [`Samoa.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Samoa.txt)                                   |
@@ -157,7 +158,7 @@
 | <img src="https://flagcdn.com/w20/si.png" width="20" alt="Slovenia flag"> Slovenia                             | 105          | —                             |
 | <img src="https://flagcdn.com/w20/za.png" width="20" alt="SouthAfrica flag"> SouthAfrica                       | 119          | [`SouthAfrica.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/SouthAfrica.txt)                       |
 | <img src="https://flagcdn.com/w20/kr.png" width="20" alt="SouthKorea flag"> SouthKorea                         | 283          | [`SouthKorea.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/SouthKorea.txt)                         |
-| <img src="https://flagcdn.com/w20/ss.png" width="20" alt="SouthSudan flag"> SouthSudan                         | 6            | ![404](https://img.shields.io/badge/404-c0392b?style=flat-square) [`SouthSudan.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/SouthSudan.txt)                         |
+| <img src="https://flagcdn.com/w20/ss.png" width="20" alt="SouthSudan flag"> SouthSudan                         | 6            | [`SouthSudan.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/SouthSudan.txt)                         |
 | <img src="https://flagcdn.com/w20/es.png" width="20" alt="Spain flag"> Spain                                   | 73           | [`Spain.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Spain.txt)                                   |
 | <img src="https://flagcdn.com/w20/se.png" width="20" alt="Sweden flag"> Sweden                                 | 246          | [`Sweden.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Sweden.txt)                                 |
 | <img src="https://flagcdn.com/w20/ch.png" width="20" alt="Switzerland flag"> Switzerland                       | 80           | [`Switzerland.txt`](https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/refs/heads/main/output_configs/Switzerland.txt)                       |
