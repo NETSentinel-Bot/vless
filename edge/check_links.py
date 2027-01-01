@@ -263,14 +263,13 @@ def main():
 
     report = [
         '<p align="left">',
-        '  <img src="https://latex.codecogs.com/svg.image?\\huge&space;'
-        '{\\color{&hash;C39026}\\mathrm{LINK}\\;'
-        '{\\color{&hash;966600}\\mathrm{STATUS}}" width="220px" </p>',
+        '  <img src="../edge/assets/headers/link-status.svg" '
+        'alt="LINK STATUS" width="220">',
+        '</p>',
         "",
-        "[← بازگشت به صفحه اصلی](../README.md)",
-        "",
-        f"![checked]({badge('checked-' + TODAY.replace(' ', '_'), '966600')}) "
-        f"![links]({badge(f'links-{counts.get(chr(111)+chr(107),0)}%2F{len(urls)}', '966600')})",
+        f"[![Home]({badge('%E2%86%90_Home', 'C39026')})](../README.md) "
+        f"![links]({badge(f'links-{counts.get(chr(111)+chr(107),0)}%2F{len(urls)}', '966600')}) "
+        f"![checked]({badge('checked-' + TODAY.replace(' ', '_'), '966600')})",
         "",
         "> [!WARNING]",
         ">",

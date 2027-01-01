@@ -1,9 +1,8 @@
 <p align="left">
-  <img src="https://latex.codecogs.com/svg.image?\huge&space;{\color{&hash;C39026}\mathrm{LINK}\;{\color{&hash;966600}\mathrm{STATUS}}" width="220px" </p>
+  <img src="../edge/assets/headers/link-status.svg" alt="LINK STATUS" width="220">
+</p>
 
-[← بازگشت به صفحه اصلی](../README.md)
-
-![checked](https://img.shields.io/badge/checked-01_Jan_2027-966600?style=flat-square) ![links](https://img.shields.io/badge/links-503%2F572-966600?style=flat-square)
+[![Home](https://img.shields.io/badge/%E2%86%90_Home-C39026?style=flat-square)](../README.md) ![links](https://img.shields.io/badge/links-503%2F572-966600?style=flat-square) ![checked](https://img.shields.io/badge/checked-01_Jan_2027-966600?style=flat-square)
 
 > [!WARNING]
 >

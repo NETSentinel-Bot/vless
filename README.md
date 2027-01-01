@@ -1,16 +1,16 @@
 <p align="center">
-<img src="https://latex.codecogs.com/svg.image?\huge&space;\mathrm{NiR{\!\mathrm{{\color{Red}\sum}}\!\!\!\mathbf{v}il}}" title="\mathrm{NiR{\!\mathrm{{\color{Red}\sum}}\!\!\!\mathbf{v}il}}" width="260x" </p>
+<img src="edge/assets/headers/nirevil.svg" alt="NiREvil" width="260">
 
 <br><br/>
 
 <p align="left">
-  <img src="https://latex.codecogs.com/svg.image?\huge&space;{\color{&hash;C39026}\mathrm{NEW}\;{\color{&hash;966600}\mathrm{LINKS}}" width="170px" </p>
+  <img src="edge/assets/headers/new-links.svg" alt="NEW LINKS" width="170">
 
 ## تازه‌ها
 
 - ![22 Dec 2026](https://img.shields.io/badge/22_Dec_2026-966600?style=flat-square) ![NEW](https://img.shields.io/badge/NEW-C39026?style=flat-square)
 
-  لینک‌های ساب مرده از صفحه‌ها پاک‌سازی شدن؛ گزارش سلامت لینک‌ها در صفحه [Link Status](docs/link-status.md) به‌روز نگه داشته می‌شه.
+  لینک‌های ساب مرده از صفحه‌ها پاک‌سازی شدن؛ گزارش سلامت لینک‌ها در صفحه [![Link Status](https://img.shields.io/badge/Link_Status-View-C39026?style=flat-square)](docs/link-status.md) به‌روز نگه داشته می‌شه.
 
 - ![18 Dec 2026](https://img.shields.io/badge/18_Dec_2026-966600?style=flat-square)
 
@@ -18,7 +18,7 @@
 
 - ![18 Dec 2026](https://img.shields.io/badge/18_Dec_2026-966600?style=flat-square) ![NEW](https://img.shields.io/badge/NEW-C39026?style=flat-square)
 
-  چک خودکار سلامت لینک‌ها راه افتاد؛ نتیجه کامل در صفحه [Link Status](docs/link-status.md) هست و لینک‌های مرده با بج قرمز مشخص شدن.
+  چک خودکار سلامت لینک‌ها راه افتاد؛ نتیجه کامل در صفحه [![Link Status](https://img.shields.io/badge/Link_Status-View-C39026?style=flat-square)](docs/link-status.md) هست و لینک‌های مرده با بج قرمز مشخص شدن.
 
 - ![17 Dec 2026](https://img.shields.io/badge/17_Dec_2026-966600?style=flat-square) ![NEW](https://img.shields.io/badge/NEW-C39026?style=flat-square)
 
@@ -107,7 +107,7 @@
   - [Subscription Panel Collection](docs/tools.md#free-subscription-panel-collection)
   - [Some Sheets](docs/tools.md#regardless-of-anything-else)
 - [Guides](docs/guides.md)
-- [Link Status](docs/link-status.md)
+- [![Link Status](https://img.shields.io/badge/Link_Status-View-C39026?style=flat-square)](docs/link-status.md)
 
 <details>
 <summary>لینک‌های قدیمی بخش‌ها (برای بوکمارک‌های قبلی)</summary>
