@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://latex.codecogs.com/svg.image?\huge&space;{\color{&hash;C39026}\mathrm{PR}{\color{&hash;966600}\O}\mathrm{XY}\;\mathrm{IP}}" width="320px" />
+  <img src="../edge/assets/headers/proxyip.svg" alt="PROXY IP" width="320" />
 </p>
 
 <br><br/>
 
 <p align="left">
-  <img src="https://latex.codecogs.com/svg.image?\huge&space;{\color{&hash;C39026}\sqsubseteq\mathrm{We}\;\mathrm{have}" width="180px" />
+  <img src="../edge/assets/headers/we-have.svg" alt="We have" width="180" />
 </p>
 
 - [Dynamic & Multi-Location Proxies](#dynamic--multi-location-proxies)

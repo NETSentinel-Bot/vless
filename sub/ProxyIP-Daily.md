@@ -1,5 +1,5 @@
 <p align="left">
-  <img src="https://latex.codecogs.com/svg.image?\huge&space;{\color{&hash;C39026}\mathrm{PR}{\color{&hash;966600}\O}\mathrm{XY}\;\mathrm{IP}}" width="280px" </p><br/>
+  <img src="../edge/assets/headers/proxyip.svg" alt="PROXY IP" width="280"><br/>
 
 > [!WARNING]
 >
